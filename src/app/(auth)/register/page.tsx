@@ -124,7 +124,7 @@ export default function RegisterPage() {
                             height={40}
                             className="rounded-xl"
                         />
-                        <span className="text-white font-semibold text-2xl">SwiftSeats</span>
+                        <span className="text-white font-semibold text-2xl">EventSphere</span>
                     </Link>
 
                     <div className="mb-8">
