@@ -3,7 +3,9 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "dev": "next dev --turbo",
+    "dev": "node server.js",
+    "dev:http": "next dev --turbo",
+    "dev:setup": "node scripts/generate-cert.js",
     "build": "next build",
     "start": "next start",
     "lint": "next lint"
@@ -53,6 +55,7 @@
     "eslint": "^8",
     "eslint-config-next": "14.2.11",
     "postcss": "^8",
+    "selfsigned": "^2.4.1",
     "tailwindcss": "^3.4.1",
     "typescript": "^5"
   }

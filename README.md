@@ -46,13 +46,32 @@ public/                # Static assets (logos, images, uploads)
    MONGO_URI=your-mongodb-connection-string
    NEXTAUTH_SECRET=complex-random-string
    NEXT_PUBLIC_GOOGLE_MAPS_API=google-maps-browser-key
+   NEXTAUTH_URL=https://localhost:3000
    ```
-   Add any other secrets (e.g., file storage keys) as needed.
-3. **Run the dev server**
+   **Security Notes:**
+   - Ensure `MONGO_URI` uses `mongodb+srv://` (MongoDB Atlas) or includes TLS parameters for secure connections
+   - For local development with HTTPS: set `NEXTAUTH_URL=https://localhost:3000`
+   - In production: set `NEXTAUTH_URL` to your HTTPS domain (e.g., `https://yourdomain.com`)
+   - The application enforces HTTPS in production and development (when using HTTPS server) with automatic HTTP to HTTPS redirects
+   - All external API calls use HTTPS with TLS verification
+   - Add any other secrets (e.g., file storage keys) as needed.
+3. **Generate SSL certificates for local HTTPS** (optional but recommended)
+   ```bash
+   npm run dev:setup
+   ```
+   This generates self-signed SSL certificates for `localhost`. Your browser will show a security warning for self-signed certificates - this is normal for local development. Click "Advanced" and "Proceed to localhost" to continue.
+
+4. **Run the dev server**
    ```bash
    npm run dev
    ```
-   Visit `http://localhost:3000`.
+   Visit `https://localhost:3000` (HTTPS enabled for secure local development).
+   
+   **Alternative:** If you prefer HTTP for local development, use:
+   ```bash
+   npm run dev:http
+   ```
+   Visit `http://localhost:3000` (HTTP only - not recommended for testing HTTPS features).
 
 ## Available Scripts
 - `npm run dev` – Start the Next.js dev server with Turbopack.
