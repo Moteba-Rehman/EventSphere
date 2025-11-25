@@ -1,0 +1,10 @@
+{
+    "payload": {
+        "ticket_id": "2265c570-8fbb-4bdf-b858-79e67552be65",
+        "user_name": "Bilal Khan",
+        "event_name": "Tech Expo 2025",
+        "issued_at": "2025-11-20T11:25:21.448857",
+        "expires_at": "2025-11-30T11:25:21.448871"
+    },
+    "signature": "0b8e1da317b733283089f367e53b1344daa8ed60939d2c3bdd2cdf10343d4fd68d7e5a359964f37ab190d321beeaaffb9b2aa68f6000fa3ae4772fe5f533ed09"
+}

@@ -1,0 +1,10 @@
+{
+    "payload": {
+        "ticket_id": "d68f4086-e5ec-4478-86fd-1cac95b36a9a",
+        "user_name": "Fatima Noor",
+        "event_name": "Tech Expo 2025",
+        "issued_at": "2025-11-20T11:25:21.544385",
+        "expires_at": "2025-11-30T11:25:21.544394"
+    },
+    "signature": "7b9e8fb1eab601dd388df3bfea4b5a738a88cfb3e5f51a69157c3d7b7ec3e8e9da52ceb9aff32e2ac7e213238fd26967c0f993dd752d552bb092a86dd2f65c08"
+}
