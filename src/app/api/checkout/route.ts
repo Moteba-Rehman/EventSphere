@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { dbConnect } from "@/utils/database";
-import { BookingModel, EventModel } from "@/utils/models";
+import { BookingModel, EventModel, UserModel } from "@/utils/models";
 import { getServerSession } from "next-auth";
 import { authConfig } from "@/utils/auth";
 
@@ -48,6 +48,15 @@ export async function POST(req: NextRequest) {
             );
         }
 
+        // Get user information for ticket
+        const user = await UserModel.findById(session.user.id);
+        if (!user) {
+            return NextResponse.json(
+                { error: "User not found" },
+                { status: 404 }
+            );
+        }
+
         const booking = new BookingModel({
             event: eventId,
             user: session.user.id,
@@ -63,10 +72,44 @@ export async function POST(req: NextRequest) {
             { new: true }
         );
 
+        // Generate ticket with QR code
+        try {
+            const { v4: uuidv4 } = await import('uuid');
+            const { generateTicket } = await import("@/utils/generate-ticket-node");
+            
+            const ticketId = uuidv4();
+            const eventDateObj = new Date(event.date);
+            const expiresAt = new Date(eventDateObj);
+            expiresAt.setDate(expiresAt.getDate() + 1);
+
+            const payload = {
+                ticket_id: ticketId,
+                user_name: user.username,
+                event_name: event.title,
+                issued_at: new Date().toISOString(),
+                expires_at: expiresAt.toISOString(),
+                booking_id: booking._id.toString(),
+                seats: quantity
+            };
+
+            const ticketNumber = booking._id.toString().replace(/[^a-zA-Z0-9]/g, "").substring(0, 10) || Date.now().toString();
+            const result = await generateTicket(payload, ticketNumber);
+            
+            // Update booking with ticket information
+            booking.ticketId = ticketId;
+            booking.qrSignature = result.signature || '';
+            booking.qrCodePath = result.qrCodePath;
+            await booking.save();
+        } catch (ticketError) {
+            console.error("Error generating ticket:", ticketError);
+            // Don't fail the booking if ticket generation fails
+        }
+
         return NextResponse.json(
             {
                 success: true,
                 bookingId: booking._id,
+                ticketId: booking.ticketId,
                 message: "Seat(s) reserved successfully",
             },
             { status: 200 }

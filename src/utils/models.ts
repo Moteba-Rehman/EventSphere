@@ -34,7 +34,17 @@ const bookingSchema = new Schema({
     user: { type: Schema.Types.ObjectId, ref: "User", required: true },
     bookingDate: { type: Date, default: Date.now },
     numberOfSeats: { type: Number, required: true },
-    status: { type: String, enum: ["reserved", "confirmed", "cancelled"], default: "reserved" },
+    status: { type: String, enum: ["reserved", "confirmed", "cancelled", "used"], default: "reserved" },
+    // Ticket verification fields (Person C)
+    ticketId: { type: String, unique: true, sparse: true }, // UUID from ticket payload
+    qrSignature: { type: String }, // Store signature for anti-replay
+    qrCodePath: { type: String }, // Path to QR code image file
+    verifiedAt: { type: Date }, // When ticket was verified/used
+    verificationAttempts: [{
+        timestamp: { type: Date, default: Date.now },
+        success: { type: Boolean },
+        ipAddress: { type: String }
+    }]
 });
 
 const calendarSchema = new Schema({

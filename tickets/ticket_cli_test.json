@@ -1,0 +1,10 @@
+{
+    "payload": {
+        "ticket_id": "test123",
+        "user_name": "Test User",
+        "event_name": "Sample Event",
+        "issued_at": "2025-11-27T00:00:00Z",
+        "expires_at": "2025-11-28T00:00:00Z"
+    },
+    "signature": "a54a147dd899cc5b49134509d45cd237e15259b8d052046caa7651790de8548602b1c641a68cb51a6b3eda5d42d5eac627660979ebe1062a9f8d4be666ad0be9"
+}

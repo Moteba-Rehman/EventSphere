@@ -1,0 +1,12 @@
+{
+    "payload": {
+        "ticket_id": "42bed3fa-a2e3-446d-a86b-e9c38d957589",
+        "user_name": "Liba",
+        "event_name": "Tech Summit 2024",
+        "issued_at": "2025-11-27T07:50:12.244Z",
+        "expires_at": "2026-01-12T05:57:29.918Z",
+        "booking_id": "6927fe31bff6509e7dd9d8bd",
+        "seats": 2
+    },
+    "signature": "e44ac5ba54082385710ff87697fe48de4f6b6decd72b25946ee0011412bf943bc928be1e443a14ab7bba960eacc30fdde0d9ff625112f09dd4ab7ea45fceeb9d"
+}
