@@ -1,7 +1,6 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Input } from "@/components/ui/input";
-import { GoogleMap, LoadScriptNext, Marker } from "@react-google-maps/api";
 import { Button } from "@/components/ui/button";
 import { DatePickerDemo } from "@/components/ui/date-picker";
 import Navbar from "@/components/navbar";
@@ -15,6 +14,7 @@ import {
     SelectValue,
 } from "@/components/ui/select";
 import { motion } from "framer-motion"; // Add animations
+import Image from "next/image";
 
 export default function CreateEventPage() {
     const router = useRouter();
@@ -24,14 +24,8 @@ export default function CreateEventPage() {
     const [seats, setSeats] = useState(10);
     const [time, setTime] = useState("");
     const [category, setCategory] = useState("");
-    const [location, setLocation] = useState<{ lat: number; lng: number } | null>(null);
-    const [center, setCenter] = useState<{ lat: number; lng: number }>({
-        lat: 51.505,
-        lng: -0.09,
-    });
+    const [venue, setVenue] = useState("");
     const [date, setDate] = useState("");
-    const [image, setImage] = useState<File | null>(null);
-    const [imagePreview, setImagePreview] = useState<string | null>(null);
 
     // Add loading state
     const [isSubmitting, setIsSubmitting] = useState(false);
@@ -41,36 +35,10 @@ export default function CreateEventPage() {
         title: "",
         description: "",
         seats: "",
-        location: "",
+        venue: "",
         date: "",
         time: "",
-        image: "",
     });
-
-    useEffect(() => {
-        if (navigator.geolocation) {
-            navigator.geolocation.getCurrentPosition(
-                (position) => {
-                    const { latitude, longitude } = position.coords;
-                    setCenter({ lat: latitude, lng: longitude });
-                },
-                (error) => {
-                    console.error('Error fetching user location: ', error);
-                    switch (error.code) {
-                        case error.PERMISSION_DENIED:
-                            console.error("User denied the request for Geolocation.");
-                            break;
-                        case error.POSITION_UNAVAILABLE:
-                            console.error("Location information is unavailable.");
-                            break;
-                        case error.TIMEOUT:
-                            console.error("The request to get user location timed out.");
-                            break;
-                    }
-                }
-            );
-        }
-    }, []);
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
@@ -90,6 +58,11 @@ export default function CreateEventPage() {
             hasErrors = true;
         }
 
+        if (!venue || venue.trim().length < 3) {
+            newErrors.venue = "Venue must be at least 3 characters long";
+            hasErrors = true;
+        }
+
         if (hasErrors) {
             setErrors(newErrors);
             setIsSubmitting(false);
@@ -104,12 +77,7 @@ export default function CreateEventPage() {
         formData.append("date", date);
         formData.append("category", category);
         formData.append("time", time);
-        if (image) {
-            formData.append("file", image);
-        }
-        if (location) {
-            formData.append("location", JSON.stringify(location));
-        }
+        formData.append("venue", venue);
 
         try {
             const response = await fetch("/api/events/create", {
@@ -132,15 +100,24 @@ export default function CreateEventPage() {
     };
 
     return (
-        <div className="min-h-screen bg-gray-50">
+        <div className="min-h-screen relative">
+            <div className="fixed inset-0 z-0">
+                <Image
+                    src="/images/create-event-bg.png"
+                    alt="Background"
+                    fill
+                    className="object-cover"
+                    priority
+                />
+            </div>
             <Navbar className="relative w-full z-50" />
             <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="max-w-4xl mx-auto p-8 my-8"
+                className="max-w-4xl mx-auto p-8 my-8 relative z-10"
             >
-                <div className="bg-white rounded-lg shadow-xl p-8">
-                    <h2 className="text-3xl font-bold mb-8 text-gray-800 text-center">
+                <div className="bg-white/95 backdrop-blur-sm rounded-lg shadow-xl p-8">
+                    <h2 className="text-3xl mb-8 text-gray-800 text-center" style={{ fontFamily: '"Cochocib Script Latin Pro", cursive' }}>
                         Create Your Event
                     </h2>
                     <form onSubmit={handleSubmit} className="space-y-8">
@@ -178,6 +155,7 @@ export default function CreateEventPage() {
                                             <SelectItem value="sports">⚽ Sports</SelectItem>
                                             <SelectItem value="tech">💻 Tech</SelectItem>
                                             <SelectItem value="arts">🎨 Arts</SelectItem>
+                                            <SelectItem value="other">Other</SelectItem>
                                         </SelectContent>
                                     </Select>
                                 </div>
@@ -242,108 +220,24 @@ export default function CreateEventPage() {
                                     </div>
                                 </div>
 
-                                <div>
-                                    <label className="text-sm font-medium text-gray-700">
-                                        Event Image
-                                    </label>
-                                    <div
-                                        className="mt-1 flex flex-col items-center justify-center px-6 pt-5 pb-6 border-2 border-dashed rounded-md border-gray-300 hover:border-primary transition-colors duration-200 cursor-pointer"
-                                        onClick={() =>
-                                            document.getElementById("file-upload")?.click()
-                                        }
-                                    >
-                                        <div className="space-y-2 text-center">
-                                            {imagePreview ? (
-                                                <img
-                                                    src={imagePreview}
-                                                    alt="Selected event"
-                                                    className="mx-auto h-40 w-full max-w-xs object-cover rounded-md shadow-sm"
-                                                />
-                                            ) : (
-                                                <svg
-                                                    className="mx-auto h-12 w-12 text-gray-400"
-                                                    stroke="currentColor"
-                                                    fill="none"
-                                                    viewBox="0 0 48 48"
-                                                    aria-hidden="true"
-                                                >
-                                                    <path
-                                                        d="M28 8H12a4 4 0 00-4 4v20m32-12v8m0 0v8a4 4 0 01-4 4H12a4 4 0 01-4-4v-4m32-4l-3.172-3.172a4 4 0 00-5.656 0L28 28M8 32l9.172-9.172a4 4 0 015.656 0L28 28m0 0l4 4m4-24h8m-4-4v8m-12 4h.02"
-                                                        strokeWidth={2}
-                                                        strokeLinecap="round"
-                                                        strokeLinejoin="round"
-                                                    />
-                                                </svg>
-                                            )}
-                                            <div className="flex flex-col items-center text-sm text-gray-600">
-                                                <label
-                                                    htmlFor="file-upload"
-                                                    className="relative cursor-pointer bg-white rounded-md font-medium text-primary hover:text-primary/80 focus-within:outline-none focus-within:ring-2 focus-within:ring-offset-2 focus-within:ring-primary"
-                                                >
-                                                    <span>
-                                                        {image ? "Change image" : "Upload an image"}
-                                                    </span>
-                                                    <Input
-                                                        id="file-upload"
-                                                        type="file"
-                                                        className="sr-only"
-                                                        accept="image/*"
-                                                        onChange={(e) => {
-                                                            const file = e.target.files?.[0] || null;
-                                                            setImage(file);
-                                                            if (file) {
-                                                                setImagePreview(
-                                                                    URL.createObjectURL(file)
-                                                                );
-                                                            } else {
-                                                                setImagePreview(null);
-                                                            }
-                                                        }}
-                                                    />
-                                                </label>
-                                                <p className="text-xs text-gray-500 mt-1">
-                                                    PNG, JPG, GIF up to 10MB
-                                                </p>
-                                                {image && (
-                                                    <p className="text-xs text-gray-500 mt-1">
-                                                        Selected: {image.name}
-                                                    </p>
-                                                )}
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
                             </div>
                         </div>
 
                         <div className="mt-8">
                             <label className="text-sm font-medium text-gray-700">
-                                Location *
+                                Venue *
                             </label>
-                            <div className="mt-1 rounded-lg overflow-hidden">
-                                <LoadScriptNext
-                                    googleMapsApiKey={process.env.NEXT_PUBLIC_GOOGLE_MAPS_API || ""}
-                                >
-                                    <GoogleMap
-                                        mapContainerStyle={{
-                                            height: "400px",
-                                            width: "100%",
-                                            borderRadius: "0.5rem",
-                                        }}
-                                        center={center}
-                                        zoom={14}
-                                        onClick={(event) => {
-                                            const lat = event.latLng?.lat();
-                                            const lng = event.latLng?.lng();
-                                            if (lat && lng) {
-                                                setLocation({ lat, lng });
-                                            }
-                                        }}
-                                    >
-                                        {location && <Marker position={location} />}
-                                    </GoogleMap>
-                                </LoadScriptNext>
-                            </div>
+                            <Input
+                                type="text"
+                                value={venue}
+                                onChange={(e) => setVenue(e.target.value)}
+                                className="mt-1 transition-all duration-200 focus:ring-2 focus:ring-primary"
+                                placeholder="Enter venue address"
+                                required
+                            />
+                            {errors.venue && (
+                                <p className="text-red-500 text-sm mt-1">{errors.venue}</p>
+                            )}
                         </div>
 
                         <div className="flex justify-end mt-8">

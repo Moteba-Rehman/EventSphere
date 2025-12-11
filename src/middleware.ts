@@ -1,6 +1,47 @@
 import { withAuth } from "next-auth/middleware";
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
+import { checkIPRateLimit } from "@/utils/rateLimiter";
+
+/**
+ * Check rate limit for authentication endpoints
+ * Uses rate-limiter-flexible library for robust protection
+ */
+async function checkAuthRateLimit(req: NextRequest): Promise<NextResponse | null> {
+    // Only apply to auth endpoints (login attempts)
+    const pathname = req.nextUrl.pathname;
+    
+    // Check if this is an auth endpoint that handles login
+    const isAuthEndpoint = pathname.startsWith('/api/auth/') && (
+        pathname.includes('/callback/credentials') ||
+        pathname.includes('/signin') ||
+        pathname === '/api/auth/callback/credentials'
+    );
+    
+    if (!isAuthEndpoint) {
+        return null;
+    }
+
+    // Only check POST requests (actual login attempts)
+    if (req.method !== 'POST') {
+        return null;
+    }
+
+    try {
+        // Check IP-based rate limit
+        const rateLimitResult = await checkIPRateLimit(req);
+        
+        if (!rateLimitResult.allowed && rateLimitResult.response) {
+            return rateLimitResult.response;
+        }
+        
+        return null;
+    } catch (error) {
+        // If rate limiting fails, log error but allow request (fail open for availability)
+        console.error('Rate limit check error:', error);
+        return null;
+    }
+}
 
 // HTTPS enforcement middleware
 function enforceHTTPS(req: NextRequest) {
@@ -24,10 +65,16 @@ function enforceHTTPS(req: NextRequest) {
 // Protected routes that require authentication
 const protectedRoutes = ["/events"];
 
-// Combine NextAuth middleware with HTTPS enforcement
+// Combine NextAuth middleware with HTTPS enforcement and rate limiting
 export default withAuth(
-    function middleware(req: NextRequest) {
-        // First, enforce HTTPS for all requests
+    async function middleware(req: NextRequest) {
+        // First, check rate limit for auth endpoints (before HTTPS check to save processing)
+        const rateLimitResponse = await checkAuthRateLimit(req);
+        if (rateLimitResponse) {
+            return rateLimitResponse;
+        }
+
+        // Then, enforce HTTPS for all requests
         const httpsRedirect = enforceHTTPS(req);
         if (httpsRedirect) {
             return httpsRedirect;
@@ -62,12 +109,13 @@ export const config = {
     matcher: [
         /*
          * Match all request paths except for the ones starting with:
-         * - api (API routes)
          * - _next/static (static files)
          * - _next/image (image optimization files)
          * - favicon.ico (favicon file)
          * - public files (images, uploads, etc.)
+         * 
+         * This includes /api/auth routes for rate limiting
          */
-        '/((?!api|_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)',
+        '/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)',
     ] 
 };

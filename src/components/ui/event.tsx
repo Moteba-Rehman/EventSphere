@@ -1,4 +1,3 @@
-import Image from 'next/image';
 import React from 'react';
 import { FaRegClock, FaTicketAlt } from 'react-icons/fa';
 import { IoLocationOutline } from 'react-icons/io5';
@@ -33,35 +32,28 @@ const EventCard: React.FC<Props> = ({ data }) => {
                 whileHover={{ y: -5 }}
                 className="bg-white rounded-lg overflow-hidden shadow-md hover:shadow-xl transition-all duration-300"
             >
-                <div className="relative aspect-video">
-                    <Image
-                        src={data.imageUrl ? `/uploads/${data.imageUrl}` : "/images/mockhead.jpg"}
-                        alt={data.title}
-                        fill
-                        className="object-cover"
-                    />
-                    {data.category && (
-                        <Badge
-                            variant="secondary"
-                            className="absolute top-4 left-4"
-                        >
-                            {data.category}
-                        </Badge>
-                    )}
+                <div className="p-4 space-y-4">
+                    <div className="flex items-start justify-between gap-2">
+                        <h3 className="text-lg font-semibold line-clamp-2 flex-1">
+                            {data.title}
+                        </h3>
+                        {data.category && (
+                            <Badge
+                                variant="secondary"
+                                className="flex-shrink-0"
+                            >
+                                {data.category}
+                            </Badge>
+                        )}
+                    </div>
                     {isLowAvailability && (
                         <Badge
                             variant="destructive"
-                            className="absolute top-4 right-4"
+                            className="w-fit"
                         >
                             {remainingSeats} seats left
                         </Badge>
                     )}
-                </div>
-
-                <div className="p-4 space-y-4">
-                    <h3 className="text-lg font-semibold line-clamp-2">
-                        {data.title}
-                    </h3>
 
                     <div className="space-y-2">
                         <div className="flex items-center gap-2 text-gray-600">

@@ -2,61 +2,73 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Cochocib Script Latin Pro Font */
+@font-face {
+  font-family: 'Cochocib Script Latin Pro';
+  src: url('/fonts/CochocibScriptLatinPro.woff2') format('woff2'),
+       url('/fonts/CochocibScriptLatinPro.woff') format('woff'),
+       url('/fonts/CochocibScriptLatinPro.ttf') format('truetype'),
+       url('/fonts/CochocibScriptLatinPro.otf') format('opentype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
 @layer base {
   :root {
-    /* Modern vibrant color palette with purple/indigo theme */
-    --background: 0 0% 100%;
-    --foreground: 262 47% 11%;
-    --card: 0 0% 100%;
-    --card-foreground: 262 47% 11%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 262 47% 11%;
-    --primary: 262 83% 58%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 262 30% 96.1%;
-    --secondary-foreground: 262 47% 11%;
-    --muted: 262 30% 96.1%;
-    --muted-foreground: 262 16% 47%;
-    --accent: 262 83% 58%;
-    --accent-foreground: 0 0% 100%;
+    /* Minimalistic warm color palette */
+    --background: 38 100% 95%;
+    --foreground: 10 25% 20%;
+    --card: 38 100% 98%;
+    --card-foreground: 10 25% 20%;
+    --popover: 38 100% 98%;
+    --popover-foreground: 10 25% 20%;
+    --primary: 10 38% 56%;
+    --primary-foreground: 38 100% 98%;
+    --secondary: 20 58% 75%;
+    --secondary-foreground: 10 25% 20%;
+    --muted: 38 100% 90%;
+    --muted-foreground: 10 25% 40%;
+    --accent: 20 58% 75%;
+    --accent-foreground: 10 25% 20%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
-    --border: 262 20% 91%;
-    --input: 262 20% 91%;
-    --ring: 262 83% 58%;
-    --chart-1: 262 83% 58%;
-    --chart-2: 280 70% 50%;
-    --chart-3: 240 60% 45%;
-    --chart-4: 300 65% 60%;
-    --chart-5: 320 75% 55%;
+    --border: 20 40% 85%;
+    --input: 20 40% 85%;
+    --ring: 10 38% 56%;
+    --chart-1: 10 38% 56%;
+    --chart-2: 20 58% 75%;
+    --chart-3: 38 100% 84%;
+    --chart-4: 10 38% 56%;
+    --chart-5: 20 58% 75%;
     --radius: 0.75rem;
   }
 
   .dark {
-    --background: 262 47% 11%;
-    --foreground: 262 30% 98%;
-    --card: 262 47% 11%;
-    --card-foreground: 262 30% 98%;
-    --popover: 262 47% 11%;
-    --popover-foreground: 262 30% 98%;
-    --primary: 262 83% 58%;
-    --primary-foreground: 262 47% 11%;
-    --secondary: 262 33% 17.5%;
-    --secondary-foreground: 262 30% 98%;
-    --muted: 262 33% 17.5%;
-    --muted-foreground: 262 20% 65%;
-    --accent: 262 83% 58%;
-    --accent-foreground: 262 47% 11%;
+    --background: 10 25% 12%;
+    --foreground: 38 100% 95%;
+    --card: 10 25% 15%;
+    --card-foreground: 38 100% 95%;
+    --popover: 10 25% 15%;
+    --popover-foreground: 38 100% 95%;
+    --primary: 10 38% 56%;
+    --primary-foreground: 38 100% 98%;
+    --secondary: 20 40% 25%;
+    --secondary-foreground: 38 100% 95%;
+    --muted: 10 25% 18%;
+    --muted-foreground: 20 40% 65%;
+    --accent: 20 58% 75%;
+    --accent-foreground: 10 25% 20%;
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 0 0% 98%;
-    --border: 262 33% 17.5%;
-    --input: 262 33% 17.5%;
-    --ring: 262 83% 58%;
-    --chart-1: 262 83% 58%;
-    --chart-2: 280 70% 50%;
-    --chart-3: 240 60% 45%;
-    --chart-4: 300 65% 60%;
-    --chart-5: 320 75% 55%;
+    --border: 10 25% 20%;
+    --input: 10 25% 20%;
+    --ring: 10 38% 56%;
+    --chart-1: 10 38% 56%;
+    --chart-2: 20 58% 75%;
+    --chart-3: 38 100% 84%;
+    --chart-4: 10 38% 56%;
+    --chart-5: 20 58% 75%;
   }
 }
 

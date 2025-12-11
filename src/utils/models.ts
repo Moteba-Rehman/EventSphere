@@ -10,6 +10,10 @@ const userSchema = new Schema({
     public_profile: { type: Boolean, required: true, default: true },
     profilePicture: { type: String },
     refreshTokens: [{ type: String }],
+    // Security fields for brute force protection
+    failedLoginAttempts: { type: Number, default: 0 },
+    accountLockedUntil: { type: Date },
+    lastFailedLoginAttempt: { type: Date },
     createdAt: { type: Date, default: Date.now },
 });
 

@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { useSession } from "next-auth/react";
 import axios from "axios";
@@ -8,6 +8,7 @@ import { Loader2, Download, Copy, Check, Calendar, MapPin, Users, Ticket as Tick
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { toast } from "react-hot-toast";
+import html2canvas from "html2canvas";
 
 interface TicketData {
     ticketId: string;
@@ -41,6 +42,7 @@ export default function TicketPage() {
     const [isLoading, setIsLoading] = useState(true);
     const [error, setError] = useState("");
     const [copied, setCopied] = useState(false);
+    const ticketRef = useRef<HTMLDivElement>(null);
 
     const ticketId = params?.ticketId as string;
 
@@ -74,24 +76,50 @@ export default function TicketPage() {
     }, [ticketId, session]);
 
     const handleDownload = async () => {
-        if (!ticket?.qrCodePath) return;
+        if (!ticket || !ticketRef.current) return;
 
         try {
-            const response = await fetch(`/api/tickets/image/${ticket.qrCodePath}`);
-            if (!response.ok) throw new Error("Failed to download");
+            toast.loading("Generating ticket image...", { id: "download" });
             
-            const blob = await response.blob();
-            const url = window.URL.createObjectURL(blob);
-            const link = document.createElement("a");
-            link.href = url;
-            link.download = `ticket_${ticket.ticketId}.png`;
-            document.body.appendChild(link);
-            link.click();
-            document.body.removeChild(link);
-            window.URL.revokeObjectURL(url);
-            toast.success("QR code downloaded!");
+            // Hide the action buttons temporarily for a cleaner ticket image
+            const actionButtons = ticketRef.current.querySelector('.action-buttons');
+            if (actionButtons) {
+                (actionButtons as HTMLElement).style.display = 'none';
+            }
+
+            // Capture the ticket as canvas
+            const canvas = await html2canvas(ticketRef.current, {
+                backgroundColor: '#f3e2d6',
+                scale: 2,
+                logging: false,
+                useCORS: true,
+            });
+
+            // Restore action buttons
+            if (actionButtons) {
+                (actionButtons as HTMLElement).style.display = '';
+            }
+
+            // Convert canvas to blob and download
+            canvas.toBlob((blob) => {
+                if (!blob) {
+                    toast.error("Failed to generate ticket image", { id: "download" });
+                    return;
+                }
+
+                const url = window.URL.createObjectURL(blob);
+                const link = document.createElement("a");
+                link.href = url;
+                link.download = `ticket_${ticket.ticketId}.png`;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                window.URL.revokeObjectURL(url);
+                toast.success("Ticket downloaded successfully!", { id: "download" });
+            }, 'image/png');
         } catch (error) {
-            toast.error("Failed to download QR code");
+            console.error(error);
+            toast.error("Failed to download ticket", { id: "download" });
         }
     };
 
@@ -106,7 +134,7 @@ export default function TicketPage() {
 
     if (isLoading) {
         return (
-            <div className="min-h-screen bg-gray-50">
+            <div className="min-h-screen bg-[#f3e2d6]">
                 <Navbar />
                 <div className="flex justify-center items-center h-64">
                     <Loader2 className="h-8 w-8 animate-spin text-primary" />
@@ -117,10 +145,10 @@ export default function TicketPage() {
 
     if (error || !ticket) {
         return (
-            <div className="min-h-screen bg-gray-50">
+            <div className="min-h-screen bg-[#f3e2d6]">
                 <Navbar />
                 <div className="max-w-4xl mx-auto px-4 py-8">
-                    <div className="bg-white rounded-lg shadow p-8 text-center">
+                    <div className="bg-[#f3e2d6] rounded-lg shadow p-8 text-center">
                         <h2 className="text-2xl font-bold text-gray-900 mb-4">Ticket Not Found</h2>
                         <p className="text-gray-600 mb-6">{error || "The ticket you're looking for doesn't exist."}</p>
                         <Button onClick={() => router.push("/reserved-events")}>
@@ -133,70 +161,102 @@ export default function TicketPage() {
     }
 
     return (
-        <div className="min-h-screen bg-gray-50">
+        <div className="min-h-screen bg-[#f3e2d6]">
             <Navbar />
             <div className="max-w-4xl mx-auto px-4 py-8">
-                <div className="bg-white rounded-xl shadow-lg overflow-hidden">
+                <div ref={ticketRef} className="bg-[#f3e2d6] rounded-xl shadow-lg overflow-hidden">
                     {/* Header */}
-                    <div className="bg-gradient-to-r from-purple-600 to-blue-600 p-6 text-white">
+                    <div className="bg-[#E2B59A] p-6 text-white">
                         <div className="flex items-center justify-between">
                             <div>
                                 <h1 className="text-3xl font-bold mb-2">Your Ticket</h1>
-                                <p className="text-purple-100">Event Admission Pass</p>
+                                <p className="text-white/90">Event Admission Pass</p>
                             </div>
                             <TicketIcon className="w-16 h-16 opacity-80" />
                         </div>
                     </div>
 
                     <div className="p-6 md:p-8">
-                        {/* Event Details */}
-                        <div className="mb-6">
-                            <h2 className="text-2xl font-bold text-gray-900 mb-4">{ticket.event.title}</h2>
-                            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
-                                <div className="flex items-center gap-3 text-gray-700">
-                                    <Calendar className="w-5 h-5 text-primary" />
-                                    <div>
-                                        <p className="font-medium">Date & Time</p>
-                                        <p className="text-sm">
-                                            {new Date(ticket.event.date).toLocaleDateString('en-US', {
-                                                weekday: 'long',
-                                                year: 'numeric',
-                                                month: 'long',
-                                                day: 'numeric',
-                                                hour: '2-digit',
-                                                minute: '2-digit'
-                                            })}
-                                        </p>
+                        <div className="flex flex-col md:flex-row gap-8">
+                            {/* Left Side - Event Details */}
+                            <div className="flex-1">
+                                <h2 className="text-2xl font-bold text-gray-900 mb-4" style={{ fontFamily: 'Times New Roman, serif' }}>{ticket.event.title}</h2>
+                                <div className="space-y-4 mb-6">
+                                    <div className="flex items-center gap-3 text-gray-700">
+                                        <Calendar className="w-5 h-5 text-primary" />
+                                        <div>
+                                            <p className="font-medium">Date & Time</p>
+                                            <p className="text-sm">
+                                                {new Date(ticket.event.date).toLocaleDateString('en-US', {
+                                                    weekday: 'long',
+                                                    year: 'numeric',
+                                                    month: 'long',
+                                                    day: 'numeric',
+                                                    hour: '2-digit',
+                                                    minute: '2-digit'
+                                                })}
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <div className="flex items-center gap-3 text-gray-700">
+                                        <MapPin className="w-5 h-5 text-primary" />
+                                        <div>
+                                            <p className="font-medium">Location</p>
+                                            <p className="text-sm">{ticket.event.city}</p>
+                                        </div>
+                                    </div>
+                                    <div className="flex items-center gap-3 text-gray-700">
+                                        <Users className="w-5 h-5 text-primary" />
+                                        <div>
+                                            <p className="font-medium">Seats</p>
+                                            <p className="text-sm">{ticket.numberOfSeats} seat{ticket.numberOfSeats !== 1 ? 's' : ''}</p>
+                                        </div>
+                                    </div>
+                                    <div className="flex items-center gap-3 text-gray-700">
+                                        <TicketIcon className="w-5 h-5 text-primary" />
+                                        <div>
+                                            <p className="font-medium">Ticket ID</p>
+                                            <p className="text-sm font-mono">{ticket.ticketId.substring(0, 8)}...</p>
+                                        </div>
                                     </div>
                                 </div>
-                                <div className="flex items-center gap-3 text-gray-700">
-                                    <MapPin className="w-5 h-5 text-primary" />
-                                    <div>
-                                        <p className="font-medium">Location</p>
-                                        <p className="text-sm">{ticket.event.city}</p>
+
+                                {/* Ticket Info */}
+                                {ticket.payload && (
+                                    <div className="bg-white/50 rounded-lg p-4 mb-6">
+                                        <h3 className="font-semibold text-gray-900 mb-2">Ticket Information</h3>
+                                        <div className="space-y-1 text-sm text-gray-600">
+                                            <p><span className="font-medium">Issued to:</span> {ticket.payload.user_name}</p>
+                                            <p><span className="font-medium">Issued on:</span> {new Date(ticket.payload.issued_at).toLocaleString()}</p>
+                                            <p><span className="font-medium">Valid until:</span> {new Date(ticket.payload.expires_at).toLocaleString()}</p>
+                                        </div>
                                     </div>
-                                </div>
-                                <div className="flex items-center gap-3 text-gray-700">
-                                    <Users className="w-5 h-5 text-primary" />
-                                    <div>
-                                        <p className="font-medium">Seats</p>
-                                        <p className="text-sm">{ticket.numberOfSeats} seat{ticket.numberOfSeats !== 1 ? 's' : ''}</p>
-                                    </div>
-                                </div>
-                                <div className="flex items-center gap-3 text-gray-700">
-                                    <TicketIcon className="w-5 h-5 text-primary" />
-                                    <div>
-                                        <p className="font-medium">Ticket ID</p>
-                                        <p className="text-sm font-mono">{ticket.ticketId.substring(0, 8)}...</p>
-                                    </div>
+                                )}
+
+                                {/* Actions */}
+                                <div className="action-buttons flex flex-wrap gap-3">
+                                    <Button onClick={handleDownload} variant="outline" className="gap-2">
+                                        <Download className="w-4 h-4" />
+                                        Download Ticket
+                                    </Button>
+                                    <Button onClick={handleCopyTicketId} variant="outline" className="gap-2">
+                                        {copied ? (
+                                            <>
+                                                <Check className="w-4 h-4" />
+                                                Copied!
+                                            </>
+                                        ) : (
+                                            <>
+                                                <Copy className="w-4 h-4" />
+                                                Copy Ticket ID
+                                            </>
+                                        )}
+                                    </Button>
                                 </div>
                             </div>
-                        </div>
 
-                        <div className="border-t border-b py-6 my-6">
-                            {/* QR Code */}
-                            <div className="flex flex-col items-center">
-                                <h3 className="text-lg font-semibold text-gray-900 mb-4">Scan QR Code at Entry</h3>
+                            {/* Right Side - QR Code */}
+                            <div className="md:w-80 flex flex-col items-center md:items-end justify-start">
                                 {ticket.qrCodePath ? (
                                     <div className="bg-white p-4 rounded-lg shadow-md">
                                         <Image
@@ -213,44 +273,6 @@ export default function TicketPage() {
                                     </div>
                                 )}
                             </div>
-                        </div>
-
-                        {/* Ticket Info */}
-                        {ticket.payload && (
-                            <div className="bg-gray-50 rounded-lg p-4 mb-6">
-                                <h3 className="font-semibold text-gray-900 mb-2">Ticket Information</h3>
-                                <div className="space-y-1 text-sm text-gray-600">
-                                    <p><span className="font-medium">Issued to:</span> {ticket.payload.user_name}</p>
-                                    <p><span className="font-medium">Issued on:</span> {new Date(ticket.payload.issued_at).toLocaleString()}</p>
-                                    <p><span className="font-medium">Valid until:</span> {new Date(ticket.payload.expires_at).toLocaleString()}</p>
-                                </div>
-                            </div>
-                        )}
-
-                        {/* Actions */}
-                        <div className="flex flex-wrap gap-3">
-                            {ticket.qrCodePath && (
-                                <Button onClick={handleDownload} variant="outline" className="gap-2">
-                                    <Download className="w-4 h-4" />
-                                    Download QR Code
-                                </Button>
-                            )}
-                            <Button onClick={handleCopyTicketId} variant="outline" className="gap-2">
-                                {copied ? (
-                                    <>
-                                        <Check className="w-4 h-4" />
-                                        Copied!
-                                    </>
-                                ) : (
-                                    <>
-                                        <Copy className="w-4 h-4" />
-                                        Copy Ticket ID
-                                    </>
-                                )}
-                            </Button>
-                            <Button onClick={() => router.push("/reserved-events")} variant="outline">
-                                View All Reservations
-                            </Button>
                         </div>
                     </div>
                 </div>

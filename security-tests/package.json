@@ -1,0 +1,24 @@
+{
+  "name": "security-tests",
+  "version": "1.0.0",
+  "description": "Authentication security testing scripts for Event Booking System",
+  "private": true,
+  "scripts": {
+    "test:connection": "node test-connection.js",
+    "test:brute-force": "node brute-force-attack.js",
+    "test:enumeration": "node username-enumeration-attack.js",
+    "test:all": "node brute-force-attack.js && node username-enumeration-attack.js"
+  },
+  "keywords": [
+    "security",
+    "testing",
+    "authentication",
+    "penetration-testing"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "axios": "^1.7.7"
+  }
+}
+

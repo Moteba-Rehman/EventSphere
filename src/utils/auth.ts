@@ -3,6 +3,13 @@ import { NextAuthOptions } from "next-auth";
 import { dbConnect } from "./database";
 import { UserModel } from "./models";
 import argon2 from "argon2";
+import {
+    isAccountLocked,
+    recordFailedLoginAttempt,
+    resetFailedLoginAttempts,
+} from "./authSecurity";
+import { checkAccountRateLimit, resetAccountRateLimit } from "./rateLimiter";
+import { sanitizeInput, hasSuspiciousPatterns, isValidEmail } from "./requestValidator";
 
 export const authConfig: NextAuthOptions = {
     pages: {
@@ -41,30 +48,75 @@ export const authConfig: NextAuthOptions = {
                     return null;
                 }
 
-                await dbConnect();
+                try {
+                    // Sanitize inputs
+                    const email = sanitizeInput(credentials.email);
+                    const password = sanitizeInput(credentials.password);
 
-                const user = await UserModel.findOne({
-                    $or: [{ email: credentials.email }, { username: credentials.email }],
-                });
+                    // Validate email format
+                    if (!isValidEmail(email)) {
+                        return null;
+                    }
 
-                if (!user) {
+                    // Check for suspicious patterns (SQL injection, XSS, etc.)
+                    if (hasSuspiciousPatterns(email, password)) {
+                        // Log suspicious activity but don't reveal it
+                        console.warn('Suspicious authentication attempt detected');
+                        return null;
+                    }
+
+                    // Additional account-based rate limiting (second layer of protection)
+                    const accountRateLimit = await checkAccountRateLimit(email);
+                    if (!accountRateLimit.allowed) {
+                        // Rate limited - return null (don't reveal it's rate limiting to prevent enumeration)
+                        return null;
+                    }
+
+                    await dbConnect();
+
+                    // Find user (use sanitized email)
+                    const user = await UserModel.findOne({
+                        $or: [{ email }, { username: email }],
+                    });
+
+                    if (!user) {
+                        // Don't reveal if user exists - return null
+                        return null;
+                    }
+
+                    // Check if account is locked
+                    const locked = await isAccountLocked(user._id.toString());
+                    if (locked) {
+                        // Account is locked - return null (don't reveal lockout status to prevent enumeration)
+                        return null;
+                    }
+
+                    // Verify password
+                    const passwordMatches = await argon2.verify(user.password, credentials.password);
+
+                    if (!passwordMatches) {
+                        // Record failed attempt (use sanitized email)
+                        await recordFailedLoginAttempt(email);
+                        return null;
+                    }
+
+                    // Successful login - reset failed attempts and rate limits
+                    await resetFailedLoginAttempts(user._id.toString());
+                    await resetAccountRateLimit(email);
+
+                    return {
+                        id: user._id.toString(),
+                        username: user.username,
+                        email: user.email,
+                        profilePicture: user.profilePicture,
+                        balance: user.balance,
+                        role: user.role,
+                    };
+                } catch (error) {
+                    // Log error but don't reveal details
+                    console.error("Authentication error:", error);
                     return null;
                 }
-
-                const passwordMatches = await argon2.verify(user.password, credentials.password);
-
-                if (!passwordMatches) {
-                    return null;
-                }
-
-                return {
-                    id: user._id.toString(),
-                    username: user.username,
-                    email: user.email,
-                    profilePicture: user.profilePicture,
-                    balance: user.balance,
-                    role: user.role,
-                };
             },
         }),
     ],

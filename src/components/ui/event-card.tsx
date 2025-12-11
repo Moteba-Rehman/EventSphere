@@ -1,5 +1,4 @@
 // EventCard.tsx
-import Image from 'next/image';
 import React from 'react';
 import { BsFillPeopleFill } from "react-icons/bs";
 import { IoTicket } from 'react-icons/io5';
@@ -45,27 +44,17 @@ const EventCard: React.FC<Props> = ({ data }) => {
             variants={item}
             className="bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow duration-200"
         >
-            <div className="flex flex-col md:flex-row">
-                <div className="relative md:w-1/3 h-48 md:h-auto">
-                    <Image
-                        src={data.imageUrl ? `/uploads/${data.imageUrl}` : "/images/mockhead.jpg"}
-                        alt={data.title}
-                        fill
-                        className="object-cover rounded-t-xl md:rounded-l-xl md:rounded-tr-none"
-                    />
+            <div className="p-6">
+                <div className="flex flex-wrap gap-2 mb-3">
+                    <span className={`px-3 py-1 rounded-full text-sm font-medium ${getCategoryColor(data.category)}`}>
+                        {data.category}
+                    </span>
+                    <span className="px-3 py-1 bg-emerald-100 text-emerald-700 rounded-full text-sm font-medium">
+                        Free reservation
+                    </span>
                 </div>
 
-                <div className="flex-1 p-6">
-                    <div className="flex flex-wrap gap-2 mb-3">
-                        <span className={`px-3 py-1 rounded-full text-sm font-medium ${getCategoryColor(data.category)}`}>
-                            {data.category}
-                        </span>
-                        <span className="px-3 py-1 bg-emerald-100 text-emerald-700 rounded-full text-sm font-medium">
-                            Free reservation
-                        </span>
-                    </div>
-
-                    <h2 className="text-xl font-bold text-gray-900 mb-2">{data.title}</h2>
+                <h2 className="text-xl font-bold text-gray-900 mb-4">{data.title}</h2>
 
                     <div className="flex flex-wrap gap-4 text-gray-600 text-sm mb-4">
                         <div className="flex items-center gap-1">
@@ -78,25 +67,24 @@ const EventCard: React.FC<Props> = ({ data }) => {
                         </div>
                     </div>
 
-                    <div className="flex flex-wrap items-center justify-between mt-4 pt-4 border-t">
-                        <div className="flex gap-4">
-                            <div className="flex items-center gap-2">
-                                <BsFillPeopleFill className="text-primary" />
-                                <span>{data.bookedSeats} attending</span>
-                            </div>
-                            <div className="flex items-center gap-2">
-                                <IoTicket className="text-primary" />
-                                <span>{data.availableSeats - data.bookedSeats} seats left</span>
-                            </div>
+                <div className="flex flex-wrap items-center justify-between mt-4 pt-4 border-t">
+                    <div className="flex gap-4">
+                        <div className="flex items-center gap-2">
+                            <BsFillPeopleFill className="text-primary" />
+                            <span>{data.bookedSeats} attending</span>
                         </div>
-
-                        <Link
-                            href={`/events/edit/${data._id}`}
-                            className="inline-flex items-center px-4 py-2 bg-primary hover:bg-primary/90 text-white font-medium rounded-lg transition-colors duration-200"
-                        >
-                            Edit Event
-                        </Link>
+                        <div className="flex items-center gap-2">
+                            <IoTicket className="text-primary" />
+                            <span>{data.availableSeats - data.bookedSeats} seats left</span>
+                        </div>
                     </div>
+
+                    <Link
+                        href={`/events/edit/${data._id}`}
+                        className="inline-flex items-center px-4 py-2 bg-primary hover:bg-primary/90 text-white font-medium rounded-lg transition-colors duration-200"
+                    >
+                        Edit Event
+                    </Link>
                 </div>
             </div>
         </motion.div>

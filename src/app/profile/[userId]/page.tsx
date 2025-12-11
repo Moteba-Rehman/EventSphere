@@ -81,15 +81,7 @@ const EventCard = ({ event }: { event: Event }) => (
     whileHover={{ y: -5 }}
     className="bg-white rounded-lg overflow-hidden shadow-md hover:shadow-xl transition-all duration-300"
   >
-    <div className="relative h-48">
-      <Image
-        src={event.imageUrl && `/uploads/` + event.imageUrl || "/images/mockhead.jpg"}
-        alt={event.title}
-        fill
-        className="object-cover"
-      />
-    </div>
-    <div className="p-4 space-y-2">
+    <div className="p-4 space-y-3">
       <h3 className="font-semibold text-lg text-gray-800 line-clamp-1">
         {event.title}
       </h3>
@@ -195,7 +187,7 @@ export default function UserProfilePage({ params }: { params: { userId: string }
 
   if (isLoading) {
     return (
-      <div className="bg-gray-50 min-h-screen">
+      <div className="min-h-screen bg-background">
         <Navbar />
         <div className="container mx-auto pt-24 px-4 sm:px-8">
           <ProfileSkeleton />
@@ -206,7 +198,7 @@ export default function UserProfilePage({ params }: { params: { userId: string }
 
   if (!profileData) {
     return (
-      <div className="bg-gray-50 min-h-screen">
+      <div className="min-h-screen bg-background">
         <Navbar />
         <div className="container mx-auto pt-24 px-4 sm:px-8">
           <div className="text-center">
@@ -226,7 +218,7 @@ export default function UserProfilePage({ params }: { params: { userId: string }
 
   if (!profileData.user.public_profile && !isEditable) {
     return (
-      <div className="bg-gray-50 min-h-screen">
+      <div className="min-h-screen bg-background">
         <Navbar />
         <div className="container flex justify-center items-center h-screen mx-auto pt-24 px-4 sm:px-8">
           <div className="text-center">
@@ -293,7 +285,7 @@ export default function UserProfilePage({ params }: { params: { userId: string }
   const { user, events, reviews } = profileData;
 
   return (
-    <div className="bg-gray-50 min-h-screen">
+    <div className="min-h-screen bg-background">
       <Navbar />
       <div className="container mx-auto pt-24 px-4 sm:px-8">
         <motion.div

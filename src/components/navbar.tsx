@@ -80,7 +80,7 @@ const Navbar: React.FC<Props> = ({ background = true, className }) => {
         'fixed z-50 top-0 w-full h-[80px] flex justify-between items-center px-4 md:px-12',
         'transition-all duration-300',
         {
-            'bg-white shadow-md': background || isScrolled,
+            'bg-[#FFE1AF] shadow-md': background || isScrolled,
             'bg-transparent': !background && !isScrolled
         },
         className
@@ -90,8 +90,8 @@ const Navbar: React.FC<Props> = ({ background = true, className }) => {
         buttonVariants({ variant: "ghost" }),
         "transition-colors duration-300",
         {
-            'text-black hover:text-primary': background || isScrolled,
-            'text-white hover:text-primary': !background && !isScrolled
+            'text-[#B77466] hover:text-[#B77466]/80': background || isScrolled,
+            'text-white hover:text-[#FFE1AF]': !background && !isScrolled
         },
         "hover:bg-transparent hover:cursor-pointer"
     );
@@ -114,13 +114,13 @@ const Navbar: React.FC<Props> = ({ background = true, className }) => {
                         />
                     </motion.div>
                     <p className={cn("font-semibold text-2xl", {
-                        "text-black": background || isScrolled,
+                        "text-[#B77466]": background || isScrolled,
                         "text-white": !background && !isScrolled
                     })}>
                         EventSphere
                     </p>
                 </NavLink>
-                <Separator orientation='vertical' className='hidden md:block bg-muted-foreground h-1/3' />
+                <Separator orientation='vertical' className='hidden md:block bg-[#E2B59A] h-1/3' />
                 <NavLink href="/explore" className={cn(linkClassName, "hidden md:block")}>
                     Explore events
                 </NavLink>
@@ -146,7 +146,7 @@ const Navbar: React.FC<Props> = ({ background = true, className }) => {
                 onClick={toggleMenu}
                 aria-label="Toggle navigation menu"
                 className={cn(buttonVariants({ variant: "ghost" }), {
-                    'text-black': background || isScrolled,
+                    'text-[#B77466]': background || isScrolled,
                     'text-white': !background && !isScrolled
                 }, 'md:hidden')}
             >
@@ -160,7 +160,7 @@ const Navbar: React.FC<Props> = ({ background = true, className }) => {
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: -20 }}
                         transition={{ duration: 0.2 }}
-                        className="absolute top-[80px] left-0 w-full bg-white shadow-md flex flex-col items-center gap-4 py-4 md:hidden"
+                        className="absolute top-[80px] left-0 w-full bg-[#FFE1AF] shadow-md flex flex-col items-center gap-4 py-4 md:hidden"
                     >
                         <MobileMenuContent
                             session={session}
@@ -187,31 +187,31 @@ const UserMenu = ({ session, userBalance, handleSignOut, background, isScrolled 
             <motion.div
                 whileHover={{ scale: 1.05 }}
                 className={cn(buttonVariants({ variant: "ghost" }), {
-                    'text-black hover:text-primary': background || isScrolled,
-                    'text-white hover:text-primary': !background && !isScrolled
-                }, "hover:bg-gray-600/50 hover:cursor-pointer flex flex-row items-center gap-2")}
+                    'text-[#B77466] hover:text-[#B77466]/80': background || isScrolled,
+                    'text-white hover:text-[#FFE1AF]': !background && !isScrolled
+                }, "hover:bg-[#E2B59A]/30 hover:cursor-pointer flex flex-row items-center gap-2")}
             >
                 <Avatar className='w-[30px] h-[30px]'>
                     <AvatarImage src={`/uploads/${session.user.profilePicture}`} />
-                    <AvatarFallback className={background || isScrolled ? "text-white bg-primary" : "text-black bg-white"}>
+                    <AvatarFallback className={background || isScrolled ? "text-[#B77466] bg-[#E2B59A]" : "text-[#B77466] bg-[#FFE1AF]"}>
                         {session.user.username.slice(0, 2)}
                     </AvatarFallback>
                 </Avatar>
-                <p className='font-semibold'>{session.user.username}</p>
+                <p className='font-semibold text-[#B77466]'>{session.user.username}</p>
             </motion.div>
         </DropdownMenuTrigger>
-        <DropdownMenuContent className="w-56">
-            <DropdownMenuLabel>My Account</DropdownMenuLabel>
-            <DropdownMenuSeparator />
-            <DropdownMenuLabel>Balance: ${userBalance || session.user.balance}</DropdownMenuLabel>
+        <DropdownMenuContent className="w-56 bg-[#FFE1AF] border-[#E2B59A]">
+            <DropdownMenuLabel className="text-[#B77466] font-semibold">My Account</DropdownMenuLabel>
+            <DropdownMenuSeparator className="bg-[#E2B59A]" />
+            <DropdownMenuLabel className="text-[#B77466] font-medium">Balance: Rs. {userBalance || session.user.balance}</DropdownMenuLabel>
             <NavLink href={`/profile/${session.user.id}`}>
-                <DropdownMenuItem className='hover:cursor-pointer'>Profile</DropdownMenuItem>
+                <DropdownMenuItem className='hover:cursor-pointer hover:bg-[#E2B59A]/50 text-[#B77466]'>My profile</DropdownMenuItem>
             </NavLink>
             <NavLink href="/reserved-events">
-                <DropdownMenuItem className='hover:cursor-pointer'>My Reservations</DropdownMenuItem>
+                <DropdownMenuItem className='hover:cursor-pointer hover:bg-[#E2B59A]/50 text-[#B77466]'>My Reservations</DropdownMenuItem>
             </NavLink>
             <DropdownMenuItem
-                className='text-red-600 hover:text-red-700 hover:cursor-pointer'
+                className='text-red-600 hover:text-red-700 hover:bg-[#E2B59A]/50 hover:cursor-pointer'
                 onClick={handleSignOut}
             >
                 Sign out
@@ -228,8 +228,8 @@ const AuthLinks = ({ background, isScrolled }: {
         <NavLink
             href="/login"
             className={cn(buttonVariants({ variant: "ghost" }), {
-                'text-black hover:text-primary': background || isScrolled,
-                'text-white hover:text-primary': !background && !isScrolled
+                'text-[#B77466] hover:text-[#B77466]/80': background || isScrolled,
+                'text-white hover:text-[#FFE1AF]': !background && !isScrolled
             }, "hover:bg-transparent")}
         >
             Login
@@ -265,7 +265,7 @@ const MobileMenuContent = ({ session, status, handleSignOut, toggleMenu }: {
         <CreateEventButton />
         <NavLink
             href="/explore"
-            className="text-black hover:text-primary transition-all"
+            className="text-[#B77466] hover:text-[#B77466]/80 transition-all"
             onClick={toggleMenu}
         >
             Explore events
@@ -274,14 +274,14 @@ const MobileMenuContent = ({ session, status, handleSignOut, toggleMenu }: {
             <div className='flex flex-col items-center gap-4'>
                 <NavLink
                     href={`/profile/${session.user.id}`}
-                    className="text-black hover:text-primary transition-all"
+                    className="text-[#B77466] hover:text-[#B77466]/80 transition-all"
                     onClick={toggleMenu}
                 >
                     Your profile
                 </NavLink>
                 <NavLink
                     href="/reserved-events"
-                    className="text-black hover:text-primary transition-all"
+                    className="text-[#B77466] hover:text-[#B77466]/80 transition-all"
                     onClick={toggleMenu}
                 >
                     My Reservations
@@ -298,14 +298,14 @@ const MobileMenuContent = ({ session, status, handleSignOut, toggleMenu }: {
             <div className='flex flex-col items-center gap-4'>
                 <NavLink
                     href="/login"
-                    className="text-black hover:text-primary transition-all"
+                    className="text-[#B77466] hover:text-[#B77466]/80 transition-all"
                     onClick={toggleMenu}
                 >
                     Sign in
                 </NavLink>
                 <NavLink
                     href="/register"
-                    className="text-black hover:text-primary transition-all"
+                    className="text-[#B77466] hover:text-[#B77466]/80 transition-all"
                     onClick={toggleMenu}
                 >
                     Create an account

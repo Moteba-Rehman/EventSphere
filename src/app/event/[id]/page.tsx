@@ -1,6 +1,5 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
 import { FaRegClock, FaRegCalendar, FaShare, FaStar, FaRegStar } from 'react-icons/fa';
 import { IoLocationOutline } from 'react-icons/io5';
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -301,34 +300,27 @@ export default function EventPage({ params }: { params: { id: string } }) {
                         exit={{ opacity: 0 }}
                         className="flex flex-col pb-24"
                     >
-                        <div className="relative w-full h-[300px] md:h-[500px]">
-                            <Image
-                                src={event.imageUrl ? `/uploads/${event.imageUrl}` : "/images/mockhead.jpg"}
-                                fill
-                                priority
-                                alt={event.title}
-                                className="object-cover"
-                            />
-                            <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
-                            <Button
-                                variant="secondary"
-                                size="icon"
-                                className="absolute top-4 right-4"
-                                onClick={handleShare}
-                            >
-                                <FaShare className="w-4 h-4" />
-                            </Button>
+                        <div className="bg-gradient-to-br from-primary/10 via-secondary/10 to-accent/10 w-full py-8">
+                            <div className="container mx-auto px-4 flex justify-between items-center">
+                                <h1 className="text-3xl md:text-4xl font-bold text-gray-900">
+                                    {event.title}
+                                </h1>
+                                <Button
+                                    variant="secondary"
+                                    size="icon"
+                                    onClick={handleShare}
+                                >
+                                    <FaShare className="w-4 h-4" />
+                                </Button>
+                            </div>
                         </div>
 
-                        <div className="container mx-auto px-4 -mt-20 relative z-10">
+                        <div className="container mx-auto px-4 mt-8">
                             <Card className="p-6">
                                 <div className="flex flex-col lg:flex-row gap-8">
                                     <div className="w-full lg:w-2/3 space-y-6">
                                         <div>
                                             <Badge className="mb-4">{event.category}</Badge>
-                                            <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-                                                {event.title}
-                                            </h1>
                                             <p className="text-gray-600 leading-relaxed">{event.description}</p>
                                         </div>
 

@@ -27,6 +27,7 @@ const categories = [
     { value: 'sports', label: 'Sports' },
     { value: 'tech', label: 'Tech' },
     { value: 'arts', label: 'Arts' },
+    { value: 'other', label: 'Others' },
 ];
 
 const Filter: React.FC<FilterProps> = ({ onFilterChange }) => {
@@ -42,7 +43,15 @@ const Filter: React.FC<FilterProps> = ({ onFilterChange }) => {
 
         if (category) {
             setSelectedCategory(category);
-            setActiveFilters(prev => [...prev, 'category']);
+            setActiveFilters(prev => {
+                if (!prev.includes('category')) {
+                    return [...prev, 'category'];
+                }
+                return prev;
+            });
+        } else {
+            setSelectedCategory('');
+            setActiveFilters(prev => prev.filter(f => f !== 'category'));
         }
 
         if (dateFrom && dateTo) {
@@ -50,29 +59,45 @@ const Filter: React.FC<FilterProps> = ({ onFilterChange }) => {
                 from: new Date(dateFrom),
                 to: new Date(dateTo)
             });
-            setActiveFilters(prev => [...prev, 'date']);
+            setActiveFilters(prev => {
+                if (!prev.includes('date')) {
+                    return [...prev, 'date'];
+                }
+                return prev;
+            });
+        } else {
+            setSelectedDate(undefined);
+            setActiveFilters(prev => prev.filter(f => f !== 'date'));
         }
     }, [searchParams]);
 
     const applyFilters = () => {
         const newFilters: string[] = [];
-        if (selectedCategory) newFilters.push('category');
+        if (selectedCategory && selectedCategory !== 'all') newFilters.push('category');
         if (selectedDate) newFilters.push('date');
         setActiveFilters(newFilters);
-        onFilterChange({ category: selectedCategory, date: selectedDate });
+        onFilterChange({ 
+            category: selectedCategory === 'all' ? '' : selectedCategory, 
+            date: selectedDate 
+        });
     };
 
     const clearFilter = (filterType: 'category' | 'date') => {
         if (filterType === 'category') {
             setSelectedCategory('');
+            setActiveFilters(prev => prev.filter(f => f !== 'category'));
+            onFilterChange({
+                category: '',
+                date: selectedDate
+            });
         } else {
             setSelectedDate(undefined);
+            setActiveFilters(prev => prev.filter(f => f !== 'date'));
+            onFilterChange({
+                category: selectedCategory === 'all' ? '' : selectedCategory,
+                date: undefined
+            });
         }
-        setActiveFilters(prev => prev.filter(f => f !== filterType));
-        onFilterChange({
-            category: filterType === 'category' ? '' : selectedCategory,
-            date: filterType === 'date' ? undefined : selectedDate
-        });
     };
 
     const clearAllFilters = () => {
@@ -130,7 +155,7 @@ const Filter: React.FC<FilterProps> = ({ onFilterChange }) => {
                     <div className="space-y-2">
                         <Label>Category</Label>
                         <Select
-                            value={selectedCategory}
+                            value={selectedCategory || undefined}
                             onValueChange={(value) => setSelectedCategory(value)}
                         >
                             <SelectTrigger className="w-full">
