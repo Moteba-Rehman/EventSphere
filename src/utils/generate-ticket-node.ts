@@ -20,6 +20,7 @@ interface TicketPayload {
     ticket_id: string;
     user_name: string;
     event_name: string;
+    event_date?: string;
     issued_at: string;
     expires_at: string;
     booking_id?: string;

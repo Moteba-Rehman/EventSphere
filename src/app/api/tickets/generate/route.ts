@@ -40,6 +40,7 @@ export async function POST(req: NextRequest) {
             ticket_id: ticketId,
             user_name: userName,
             event_name: eventName,
+            event_date: eventDateObj.toISOString(),
             issued_at: new Date().toISOString(),
             expires_at: expiresAt.toISOString(),
             booking_id: bookingId,

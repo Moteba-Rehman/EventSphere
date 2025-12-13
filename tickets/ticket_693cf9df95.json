@@ -1,0 +1,13 @@
+{
+    "payload": {
+        "ticket_id": "d5c14342-11c5-4d5b-b8bb-2e25350283d1",
+        "user_name": "Liba",
+        "event_name": "Business Conference 2024",
+        "event_date": "2026-10-16T16:17:47.470Z",
+        "issued_at": "2025-12-13T05:30:07.177Z",
+        "expires_at": "2026-10-17T16:17:47.470Z",
+        "booking_id": "693cf9df9574e3bbed0fa685",
+        "seats": 1
+    },
+    "signature": "1e04ba975e8c7a945836e6c408500f1f7f0bf85c4ede3f02873e423cc56db7d3e98f1f1f978ef25d7d9b8970e22fada955fc22e3a823870a02d78c87a5f12b67"
+}

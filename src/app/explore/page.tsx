@@ -6,19 +6,44 @@ import { Input } from "@/components/ui/input";
 import Image from "next/image";
 import { FaSearch } from "react-icons/fa";
 import { Button } from "@/components/ui/button";
-import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
+import { useState, useEffect, useMemo } from "react";
 import Events from "@/components/events";
 import { motion } from "framer-motion";
 import { Skeleton } from "@/components/ui/skeleton";
 import debounce from 'debounce';
 
-const SearchBar = ({ onSearch }: { onSearch: (event: string) => void }) => {
-    const [eventName, setEventName] = useState('');
+const SearchBar = ({ onSearch, initialValue }: { onSearch: (event: string) => void; initialValue?: string }) => {
+    const [eventName, setEventName] = useState(initialValue || '');
 
-    const debouncedSearch = debounce((evt: string) => {
-        onSearch(evt);
-    }, 500);
+    // Update state when initialValue changes (e.g., from URL params)
+    useEffect(() => {
+        if (initialValue !== undefined) {
+            setEventName(initialValue);
+        }
+    }, [initialValue]);
+
+    // Create a stable debounced search function
+    const debouncedSearch = useMemo(
+        () => debounce((evt: string) => {
+            onSearch(evt);
+        }, 500),
+        [onSearch]
+    );
+
+    // Cleanup debounce on unmount
+    useEffect(() => {
+        return () => {
+            debouncedSearch.clear?.();
+        };
+    }, [debouncedSearch]);
+
+    const handleKeyPress = (e: React.KeyboardEvent<HTMLInputElement>) => {
+        if (e.key === 'Enter') {
+            e.preventDefault();
+            onSearch(eventName);
+        }
+    };
 
     return (
         <motion.div
@@ -36,6 +61,7 @@ const SearchBar = ({ onSearch }: { onSearch: (event: string) => void }) => {
                         setEventName(e.target.value);
                         debouncedSearch(e.target.value);
                     }}
+                    onKeyPress={handleKeyPress}
                 />
             </div>
             <Button
@@ -62,50 +88,80 @@ const LoadingSkeleton = () => (
 );
 
 
-export default function EventsPage() {
+function ExploreContent() {
     const router = useRouter();
+    const searchParams = useSearchParams();
 
     const handleSearch = (event: string) => {
         const query: Record<string, string> = {};
-        if (event) query.event = event;
+        
+        // Use 'name' parameter to match the API expectation
+        if (event && event.trim()) {
+            query.name = event.trim();
+        }
+
+        // Preserve other query parameters if they exist
+        const category = searchParams.get('category');
+        const location = searchParams.get('location');
+        const dateFrom = searchParams.get('dateFrom');
+        const dateTo = searchParams.get('dateTo');
+        
+        if (category) query.category = category;
+        if (location) query.location = location;
+        if (dateFrom) query.dateFrom = dateFrom;
+        if (dateTo) query.dateTo = dateTo;
 
         const queryString = new URLSearchParams(query).toString();
         router.push(`/explore${queryString ? `?${queryString}` : ''}`);
     };
 
+    // Get initial search value from URL
+    const initialSearchValue = searchParams.get('name') || '';
+
     return (
-        <Suspense fallback={<LoadingSkeleton />}>
-            <div className="min-h-screen bg-background">
+        <div className="min-h-screen relative">
+            {/* Background Image */}
+            <div className="fixed inset-0 z-0">
+                <Image
+                    src="/images/LOVE.jpg"
+                    fill
+                    priority
+                    alt="Background"
+                    className="object-cover"
+                />
+                <div className="absolute inset-0 bg-black/40" />
+            </div>
+
+            <div className="relative z-10">
                 <Navbar className="fixed top-0 w-full z-50" />
 
-                <div className="relative h-[400px] md:h-[500px]">
-                    <Image
-                        src="/images/explorebg.png"
-                        fill
-                        priority
-                        alt="Explore Events"
-                        className="object-cover"
-                    />
-                    <div className="absolute inset-0 bg-black/50" />
-
+                <div className="relative h-[350px] md:h-[450px] pt-16">
                     <div className="absolute inset-0 flex flex-col items-center justify-center px-4">
                         <motion.h1
                             initial={{ opacity: 0, y: -20 }}
                             animate={{ opacity: 1, y: 0 }}
-                            className="text-white text-3xl md:text-5xl font-bold text-center mb-8"
+                            className="text-white text-3xl md:text-5xl font-bold text-center mb-6 drop-shadow-lg"
                         >
                             Discover events for all the things you love!
                         </motion.h1>
-                        <SearchBar onSearch={handleSearch} />
+                        <SearchBar onSearch={handleSearch} initialValue={initialSearchValue} />
                     </div>
                 </div>
 
-                <div className="max-w-7xl mx-auto px-4 py-8">
+                <div className="max-w-7xl mx-auto px-4 pt-4 pb-8">
                     <Suspense fallback={<LoadingSkeleton />}>
                         <Events />
                     </Suspense>
                 </div>
             </div>
+        </div>
+    );
+}
+
+export default function EventsPage() {
+    return (
+        <Suspense fallback={<LoadingSkeleton />}>
+            <ExploreContent />
         </Suspense>
     );
 }

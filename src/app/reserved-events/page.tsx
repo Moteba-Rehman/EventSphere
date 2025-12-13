@@ -4,7 +4,7 @@ import axios from "axios";
 import { useSession } from "next-auth/react";
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { Loader2, Calendar, MapPin, Users, Ticket, ExternalLink } from "lucide-react";
+import { Loader2, Calendar, MapPin, Users, Ticket, ExternalLink, Star } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
@@ -164,6 +164,15 @@ export default function ReservedEventsPage() {
                                                 <Users className="w-4 h-4 text-primary" />
                                                 <span>{reservation.totalSeats} seat{reservation.totalSeats !== 1 ? 's' : ''} reserved</span>
                                             </div>
+                                        </div>
+
+                                        <div className="flex items-center gap-3 mb-4">
+                                            <Link href={`/event/${reservation._id}`}>
+                                                <Button variant="outline" className="gap-2">
+                                                    <Star className="w-4 h-4" />
+                                                    Review Event
+                                                </Button>
+                                            </Link>
                                         </div>
 
                                         <div className="border-t pt-4 mt-4">

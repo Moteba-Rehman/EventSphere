@@ -8,7 +8,7 @@ import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
-import { Bell, User, Shield, Mail, Lock, Eye, Globe } from "lucide-react";
+import { User, Shield, Mail, Lock, Eye } from "lucide-react";
 import Navbar from "@/components/navbar";
 import { useSession } from "next-auth/react";
 import axios from "axios";
@@ -143,171 +143,182 @@ export default function SettingsPage() {
     return (
         <>
             <Navbar />
-            <div className="min-h-screen bg-background pt-16">
-                <div className="mx-auto max-w-5xl px-4 py-8">
+            <div className="min-h-screen bg-background pt-20 pb-12">
+                <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
                     <motion.div
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
-                        className="space-y-6"
+                        className="space-y-8"
                     >
-                        <div>
-                            <h1 className="text-3xl font-bold tracking-tight">Settings</h1>
-                            <p className="text-muted-foreground">
+                        <div className="text-center sm:text-left">
+                            <h1 className="text-4xl font-bold tracking-tight mb-2">Settings</h1>
+                            <p className="text-muted-foreground text-lg">
                                 Manage your account settings and preferences.
                             </p>
                         </div>
 
-                        <Tabs defaultValue="account" className="space-y-6">
-                            <TabsList className="grid w-full grid-cols-4 gap-4 bg-transparent h-auto p-0">
-                                {[
-                                    { value: "account", label: "Account", icon: User },
-                                    { value: "privacy", label: "Privacy", icon: Shield },
-                                    { value: "notifications", label: "Notifications", icon: Bell },
-                                ].map(({ value, label, icon: Icon }) => (
-                                    <TabsTrigger
-                                        key={value}
-                                        value={value}
-                                        className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground flex flex-col items-center justify-center gap-2 p-4 h-24"
-                                    >
-                                        <Icon className="h-5 w-5" />
-                                        {label}
-                                    </TabsTrigger>
-                                ))}
-                            </TabsList>
+                        <Tabs defaultValue="account" className="w-full">
+                            <div className="flex justify-center sm:justify-start mb-6">
+                                <TabsList className="inline-flex h-12 items-center justify-center rounded-lg bg-muted p-1 text-muted-foreground w-full sm:w-auto">
+                                    {[
+                                        { value: "account", label: "Account", icon: User },
+                                        { value: "privacy", label: "Privacy", icon: Shield },
+                                    ].map(({ value, label, icon: Icon }) => (
+                                        <TabsTrigger
+                                            key={value}
+                                            value={value}
+                                            className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md px-6 py-2 text-sm font-medium ring-offset-background transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow-sm"
+                                        >
+                                            <Icon className="h-4 w-4" />
+                                            {label}
+                                        </TabsTrigger>
+                                    ))}
+                                </TabsList>
+                            </div>
 
-                            <TabsContent value="account" className="space-y-4">
-                                <div className="grid gap-4 md:grid-cols-2">
-                                    <Card>
-                                        <CardHeader>
+                            <TabsContent value="account" className="mt-6 space-y-6">
+                                <div className="grid gap-6 md:grid-cols-2">
+                                    <Card className="shadow-md">
+                                        <CardHeader className="pb-4">
                                             <div className="flex items-center gap-2">
-                                                <User className="h-4 w-4" />
-                                                <CardTitle className="text-lg">Username</CardTitle>
+                                                <User className="h-5 w-5 text-primary" />
+                                                <CardTitle className="text-xl">Username</CardTitle>
                                             </div>
                                         </CardHeader>
                                         <CardContent className="space-y-4">
-                                            <Input
-                                                defaultValue={session?.user.username}
-                                                className="shadow-xl"
-                                                ref={usernameRef}
-                                                disabled={isUpdatingUsername}
-                                            />
+                                            <div className="space-y-2">
+                                                <Label htmlFor="username">Username</Label>
+                                                <Input
+                                                    id="username"
+                                                    defaultValue={session?.user.username}
+                                                    className="h-11"
+                                                    ref={usernameRef}
+                                                    disabled={isUpdatingUsername}
+                                                />
+                                            </div>
                                             <Button
                                                 className="w-full"
                                                 onClick={handleUsernameChange}
                                                 disabled={isUpdatingUsername}
                                             >
-                                                Update Username
+                                                {isUpdatingUsername ? "Updating..." : "Update Username"}
                                             </Button>
                                         </CardContent>
                                     </Card>
 
-                                    <Card>
-                                        <CardHeader>
+                                    <Card className="shadow-md">
+                                        <CardHeader className="pb-4">
                                             <div className="flex items-center gap-2">
-                                                <Mail className="h-4 w-4" />
-                                                <CardTitle className="text-lg">Email</CardTitle>
+                                                <Mail className="h-5 w-5 text-primary" />
+                                                <CardTitle className="text-xl">Email</CardTitle>
                                             </div>
                                         </CardHeader>
                                         <CardContent className="space-y-4">
-                                            <Input defaultValue={session?.user.email} className="shadow-xl" ref={emailRef} disabled={isUpdatingEmail} />
-                                            <Button className="w-full" onClick={handleEmailChange} disabled={isUpdatingEmail}>Update Email</Button>
+                                            <div className="space-y-2">
+                                                <Label htmlFor="email">Email</Label>
+                                                <Input 
+                                                    id="email"
+                                                    type="email"
+                                                    defaultValue={session?.user.email} 
+                                                    className="h-11" 
+                                                    ref={emailRef} 
+                                                    disabled={isUpdatingEmail} 
+                                                />
+                                            </div>
+                                            <Button 
+                                                className="w-full" 
+                                                onClick={handleEmailChange} 
+                                                disabled={isUpdatingEmail}
+                                            >
+                                                {isUpdatingEmail ? "Updating..." : "Update Email"}
+                                            </Button>
                                         </CardContent>
                                     </Card>
 
-                                    <Card className="md:col-span-2">
-                                        <CardHeader>
+                                    <Card className="md:col-span-2 shadow-md">
+                                        <CardHeader className="pb-4">
                                             <div className="flex items-center gap-2">
-                                                <Lock className="h-4 w-4" />
-                                                <CardTitle className="text-lg">Password</CardTitle>
+                                                <Lock className="h-5 w-5 text-primary" />
+                                                <CardTitle className="text-xl">Password</CardTitle>
                                             </div>
                                         </CardHeader>
                                         <CardContent className="space-y-4">
                                             <div className="grid gap-4 md:grid-cols-2">
                                                 <div className="space-y-2">
-                                                    <Label>Current Password</Label>
-                                                    <Input type="password" className="shadow-xl" ref={currentPasswordRef} disabled={isUpdatingPassword} />
+                                                    <Label htmlFor="current-password">Current Password</Label>
+                                                    <Input 
+                                                        id="current-password"
+                                                        type="password" 
+                                                        className="h-11" 
+                                                        ref={currentPasswordRef} 
+                                                        disabled={isUpdatingPassword} 
+                                                    />
                                                 </div>
                                                 <div className="space-y-2">
-                                                    <Label>New Password</Label>
-                                                    <Input type="password" className="shadow-xl" ref={newPasswordRef} disabled={isUpdatingPassword} />
+                                                    <Label htmlFor="new-password">New Password</Label>
+                                                    <Input 
+                                                        id="new-password"
+                                                        type="password" 
+                                                        className="h-11" 
+                                                        ref={newPasswordRef} 
+                                                        disabled={isUpdatingPassword} 
+                                                    />
                                                 </div>
                                             </div>
-                                            <Button className="w-full" onClick={handlePasswordChange} disabled={isUpdatingPassword}>Change Password</Button>
+                                            <Button 
+                                                className="w-full" 
+                                                onClick={handlePasswordChange} 
+                                                disabled={isUpdatingPassword}
+                                            >
+                                                {isUpdatingPassword ? "Changing..." : "Change Password"}
+                                            </Button>
                                         </CardContent>
                                     </Card>
                                 </div>
                             </TabsContent>
 
-                            <TabsContent value="privacy" className="space-y-4">
-                                <div className="grid gap-4">
-                                    <Card>
+                            <TabsContent value="privacy" className="mt-6 space-y-6">
+                                <div className="grid gap-6">
+                                    <Card className="shadow-md">
                                         <CardContent className="p-6">
-                                            <div className="flex items-center justify-between">
-                                                <div className="space-y-1">
-                                                    <div className="flex items-center gap-2">
-                                                        <Eye className="h-4 w-4" />
-                                                        <h4 className="font-medium">Profile Visibility</h4>
+                                            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                                                <div className="space-y-1 flex-1">
+                                                    <div className="flex items-center gap-2 mb-1">
+                                                        <Eye className="h-5 w-5 text-primary" />
+                                                        <h4 className="font-semibold text-lg">Profile Visibility</h4>
                                                     </div>
-                                                    <p className="text-sm text-muted-foreground">
+                                                    <p className="text-sm text-muted-foreground ml-7">
                                                         Make your profile visible to everyone
                                                     </p>
                                                 </div>
-                                                <Switch defaultChecked={userSettings?.public_profile} onCheckedChange={(value) => handleSwitchChange("public_profile", value)} />
+                                                <div className="ml-7 sm:ml-0">
+                                                    <Switch 
+                                                        defaultChecked={userSettings?.public_profile} 
+                                                        onCheckedChange={(value) => handleSwitchChange("public_profile", value)} 
+                                                    />
+                                                </div>
                                             </div>
                                         </CardContent>
                                     </Card>
 
-                                    <Card>
+                                    <Card className="shadow-md">
                                         <CardContent className="p-6">
-                                            <div className="flex items-center justify-between">
-                                                <div className="space-y-1">
-                                                    <div className="flex items-center gap-2">
-                                                        <Mail className="h-4 w-4" />
-                                                        <h4 className="font-medium">Public Email</h4>
+                                            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                                                <div className="space-y-1 flex-1">
+                                                    <div className="flex items-center gap-2 mb-1">
+                                                        <Mail className="h-5 w-5 text-primary" />
+                                                        <h4 className="font-semibold text-lg">Public Email</h4>
                                                     </div>
-                                                    <p className="text-sm text-muted-foreground">
+                                                    <p className="text-sm text-muted-foreground ml-7">
                                                         Show your email on your public profile
                                                     </p>
                                                 </div>
-                                                <Switch defaultChecked={userSettings?.public_email} onCheckedChange={(value) => handleSwitchChange("public_email", value)} />
-                                            </div>
-                                        </CardContent>
-                                    </Card>
-                                </div>
-                            </TabsContent>
-
-                            <TabsContent value="notifications" className="space-y-4">
-                                <div className="grid gap-4">
-                                    <Card>
-                                        <CardContent className="p-6">
-                                            <div className="flex items-center justify-between">
-                                                <div className="space-y-1">
-                                                    <div className="flex items-center gap-2">
-                                                        <Bell className="h-4 w-4" />
-                                                        <h4 className="font-medium">Email Notifications</h4>
-                                                    </div>
-                                                    <p className="text-sm text-muted-foreground">
-                                                        Receive notifications about your account
-                                                    </p>
+                                                <div className="ml-7 sm:ml-0">
+                                                    <Switch 
+                                                        defaultChecked={userSettings?.public_email} 
+                                                        onCheckedChange={(value) => handleSwitchChange("public_email", value)} 
+                                                    />
                                                 </div>
-                                                <Switch defaultChecked />
-                                            </div>
-                                        </CardContent>
-                                    </Card>
-
-                                    <Card>
-                                        <CardContent className="p-6">
-                                            <div className="flex items-center justify-between">
-                                                <div className="space-y-1">
-                                                    <div className="flex items-center gap-2">
-                                                        <Globe className="h-4 w-4" />
-                                                        <h4 className="font-medium">Marketing Emails</h4>
-                                                    </div>
-                                                    <p className="text-sm text-muted-foreground">
-                                                        Receive emails about new features
-                                                    </p>
-                                                </div>
-                                                <Switch defaultChecked />
                                             </div>
                                         </CardContent>
                                     </Card>

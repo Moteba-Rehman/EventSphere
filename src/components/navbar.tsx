@@ -203,7 +203,6 @@ const UserMenu = ({ session, userBalance, handleSignOut, background, isScrolled 
         <DropdownMenuContent className="w-56 bg-[#FFE1AF] border-[#E2B59A]">
             <DropdownMenuLabel className="text-[#B77466] font-semibold">My Account</DropdownMenuLabel>
             <DropdownMenuSeparator className="bg-[#E2B59A]" />
-            <DropdownMenuLabel className="text-[#B77466] font-medium">Balance: Rs. {userBalance || session.user.balance}</DropdownMenuLabel>
             <NavLink href={`/profile/${session.user.id}`}>
                 <DropdownMenuItem className='hover:cursor-pointer hover:bg-[#E2B59A]/50 text-[#B77466]'>My profile</DropdownMenuItem>
             </NavLink>
