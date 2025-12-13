@@ -67,64 +67,64 @@ export default function LoginPage(props: Props) {
         <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            className="min-h-screen w-full flex flex-col md:flex-row bg-[#131619]"
+            className="min-h-screen w-full flex items-center justify-center relative overflow-hidden"
         >
-            <div className="flex-1 flex items-center justify-center p-8">
+            {/* Background Image with Blur */}
+            <div className="absolute inset-0 z-0">
+                <Image
+                    src="/images/create_account_background.jpg"
+                    alt="Background"
+                    fill
+                    className="object-cover"
+                    priority
+                    style={{ filter: 'blur(8px)' }}
+                />
+                <div className="absolute inset-0 bg-[#FFE1AF]/80" />
+            </div>
+
+            <div className="flex-1 flex items-center justify-center p-8 relative z-10">
                 <motion.div
                     initial={{ y: 20, opacity: 0 }}
                     animate={{ y: 0, opacity: 1 }}
                     transition={{ delay: 0.2 }}
                     className="w-full max-w-md"
                 >
-                    <Link
-                        href="/"
-                        className="flex items-center gap-3 mb-12"
-                    >
-                        <Image
-                            src="/images/logo.png"
-                            alt="Logo"
-                            width={40}
-                            height={40}
-                            className="rounded-xl"
-                        />
-                        <span className="text-white font-semibold text-2xl">EventSphere</span>
-                    </Link>
 
                     <div className="mb-8">
-                        <h1 className="text-4xl font-bold text-white mb-2">Welcome back!</h1>
-                        <p className="text-[#9B9C9E]">Let&apos;s get you back to your events.</p>
+                        <h1 className="text-4xl font-bold text-[#B77466] mb-2">Welcome back!</h1>
+                        <p className="text-[#957C62]">Let&apos;s get you back to your events.</p>
                     </div>
 
                     <form onSubmit={onSubmit} className="space-y-6">
                         <div className="space-y-4">
                             <div className="relative">
-                                <Mail className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-500" size={20} />
+                                <Mail className="absolute left-3 top-1/2 transform -translate-y-1/2 text-[#957C62]" size={20} />
                                 <Input
                                     type="email"
                                     name="email"
                                     placeholder="Email address"
                                     value={formData.email}
                                     onChange={handleChange}
-                                    className="pl-10 bg-white/10 border-white/20 text-white"
+                                    className="pl-10 bg-white/90 border-[#E2B59A] text-[#957C62] placeholder:text-[#957C62]/60 focus:border-[#B77466] focus:ring-[#B77466]"
                                     required
                                 />
                             </div>
 
                             <div className="relative">
-                                <Lock className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-500" size={20} />
+                                <Lock className="absolute left-3 top-1/2 transform -translate-y-1/2 text-[#957C62]" size={20} />
                                 <Input
                                     type={showPassword ? "text" : "password"}
                                     name="password"
                                     placeholder="Password"
                                     value={formData.password}
                                     onChange={handleChange}
-                                    className="pl-10 pr-10 bg-white/10 border-white/20 text-white"
+                                    className="pl-10 pr-10 bg-white/90 border-[#E2B59A] text-[#957C62] placeholder:text-[#957C62]/60 focus:border-[#B77466] focus:ring-[#B77466]"
                                     required
                                 />
                                 <button
                                     type="button"
                                     onClick={() => setShowPassword(!showPassword)}
-                                    className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-500"
+                                    className="absolute right-3 top-1/2 transform -translate-y-1/2 text-[#957C62] hover:text-[#B77466]"
                                 >
                                     {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
                                 </button>
@@ -135,7 +135,7 @@ export default function LoginPage(props: Props) {
                             <motion.p
                                 initial={{ opacity: 0 }}
                                 animate={{ opacity: 1 }}
-                                className="text-red-500 text-sm"
+                                className="text-[#B77466] text-sm font-medium"
                             >
                                 Invalid credentials. Please try again.
                             </motion.p>
@@ -144,7 +144,7 @@ export default function LoginPage(props: Props) {
                         <Button
                             type="submit"
                             disabled={isLoading}
-                            className="w-full bg-emerald-500 hover:bg-emerald-600 text-white py-2 rounded-lg transition-all duration-200"
+                            className="w-full bg-[#B77466] hover:bg-[#B77466]/90 text-white py-2 rounded-lg transition-all duration-200 shadow-lg"
                         >
                             {isLoading ? (
                                 <span className="flex items-center justify-center">
@@ -156,31 +156,15 @@ export default function LoginPage(props: Props) {
                             )}
                         </Button>
 
-                        <p className="text-center text-[#9B9C9E]">
+                        <p className="text-center text-[#957C62]">
                             Don&apos;t have an account?{" "}
-                            <Link href="/register" className="text-emerald-500 hover:text-emerald-400">
+                            <Link href="/register" className="text-[#B77466] hover:text-[#B77466]/80 font-semibold transition-colors duration-200">
                                 Sign up
                             </Link>
                         </p>
                     </form>
                 </motion.div>
             </div>
-
-            <motion.div
-                initial={{ x: 100, opacity: 0 }}
-                animate={{ x: 0, opacity: 1 }}
-                transition={{ delay: 0.3 }}
-                className="hidden lg:block w-1/2"
-            >
-                <Image
-                    src="/images/illustration.webp"
-                    alt="Illustration"
-                    width={970}
-                    height={970}
-                    className="h-full w-full object-cover rounded-l-3xl"
-                    priority
-                />
-            </motion.div>
         </motion.div>
     );
 }

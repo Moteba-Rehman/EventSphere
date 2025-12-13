@@ -4,59 +4,59 @@
 
 @layer base {
   :root {
-    /* Modern vibrant color palette with purple/indigo theme */
-    --background: 0 0% 100%;
-    --foreground: 262 47% 11%;
-    --card: 0 0% 100%;
-    --card-foreground: 262 47% 11%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 262 47% 11%;
-    --primary: 262 83% 58%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 262 30% 96.1%;
-    --secondary-foreground: 262 47% 11%;
-    --muted: 262 30% 96.1%;
-    --muted-foreground: 262 16% 47%;
-    --accent: 262 83% 58%;
-    --accent-foreground: 0 0% 100%;
+    /* Minimal warm neutral palette: #957C62, #E2B59A, #FFE1AF, #B77466 */
+    --background: 36 100% 96%;           /* soft light base (#FFE1AF) */
+    --foreground: 27 21% 48%;            /* main text (#957C62) */
+    --card: 36 100% 98%;                 /* slightly lighter than background */
+    --card-foreground: 27 21% 42%;
+    --popover: 36 100% 98%;
+    --popover-foreground: 27 21% 42%;
+    --primary: 10 36% 56%;               /* primary / button color (#B77466) */
+    --primary-foreground: 36 100% 97%;   /* text on primary */
+    --secondary: 25 58% 74%;             /* soft secondary (#E2B59A) */
+    --secondary-foreground: 27 21% 40%;
+    --muted: 25 40% 88%;                 /* subtle surfaces */
+    --muted-foreground: 27 21% 45%;
+    --accent: 10 36% 56%;
+    --accent-foreground: 36 100% 97%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
-    --border: 262 20% 91%;
-    --input: 262 20% 91%;
-    --ring: 262 83% 58%;
-    --chart-1: 262 83% 58%;
-    --chart-2: 280 70% 50%;
-    --chart-3: 240 60% 45%;
-    --chart-4: 300 65% 60%;
-    --chart-5: 320 75% 55%;
+    --border: 25 28% 85%;
+    --input: 25 28% 85%;
+    --ring: 10 36% 56%;
+    --chart-1: 10 36% 56%;
+    --chart-2: 27 21% 48%;
+    --chart-3: 25 58% 74%;
+    --chart-4: 36 100% 85%;
+    --chart-5: 27 21% 60%;
     --radius: 0.75rem;
   }
 
   .dark {
-    --background: 262 47% 11%;
-    --foreground: 262 30% 98%;
-    --card: 262 47% 11%;
-    --card-foreground: 262 30% 98%;
-    --popover: 262 47% 11%;
-    --popover-foreground: 262 30% 98%;
-    --primary: 262 83% 58%;
-    --primary-foreground: 262 47% 11%;
-    --secondary: 262 33% 17.5%;
-    --secondary-foreground: 262 30% 98%;
-    --muted: 262 33% 17.5%;
-    --muted-foreground: 262 20% 65%;
-    --accent: 262 83% 58%;
-    --accent-foreground: 262 47% 11%;
+    --background: 27 21% 16%;
+    --foreground: 36 100% 94%;
+    --card: 27 21% 18%;
+    --card-foreground: 36 100% 94%;
+    --popover: 27 21% 18%;
+    --popover-foreground: 36 100% 94%;
+    --primary: 10 36% 62%;
+    --primary-foreground: 36 100% 96%;
+    --secondary: 27 21% 26%;
+    --secondary-foreground: 36 100% 90%;
+    --muted: 27 21% 22%;
+    --muted-foreground: 36 60% 80%;
+    --accent: 10 36% 62%;
+    --accent-foreground: 36 100% 96%;
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 0 0% 98%;
-    --border: 262 33% 17.5%;
-    --input: 262 33% 17.5%;
-    --ring: 262 83% 58%;
-    --chart-1: 262 83% 58%;
-    --chart-2: 280 70% 50%;
-    --chart-3: 240 60% 45%;
-    --chart-4: 300 65% 60%;
-    --chart-5: 320 75% 55%;
+    --border: 27 21% 28%;
+    --input: 27 21% 28%;
+    --ring: 10 36% 62%;
+    --chart-1: 10 36% 62%;
+    --chart-2: 36 100% 85%;
+    --chart-3: 25 58% 74%;
+    --chart-4: 27 21% 60%;
+    --chart-5: 27 21% 50%;
   }
 }
 
@@ -210,4 +210,16 @@ html {
 
 ::-webkit-scrollbar-thumb:hover {
   @apply bg-primary/50;
+}
+/* src/app/globals.css */
+
+.create-account-bg {
+  /* Reference the image from the public folder */
+  background-image: url('/images/background.jpg'); 
+  
+  /* Styling to make the background look good */
+  background-size: cover;       /* Ensures the image covers the whole area */
+  background-position: center;  /* Centers the image */
+  background-repeat: no-repeat; /* Prevents the image from tiling */
+  min-height: 100vh;            /* Ensures it covers the full viewport height */
 }

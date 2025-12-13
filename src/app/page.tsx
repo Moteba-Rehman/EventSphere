@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils";
 import Link from "next/link";
 import Navbar from "@/components/navbar";
 import Head from 'next/head';
-import { QuoteIcon } from "lucide-react";
+import { QuoteIcon, User } from "lucide-react";
 import { MdEventAvailable, MdSecurity, MdSupportAgent } from "react-icons/md";
 
 interface Feature {
@@ -14,7 +14,6 @@ interface Feature {
 }
 
 interface Testimonial {
-  image: string;
   quote: string;
   name: string;
 }
@@ -39,19 +38,16 @@ const features: Feature[] = [
 
 const testimonials: Testimonial[] = [
   {
-    image: "/images/user1.jpg",
     quote: "The easiest platform I've ever used to organize my events. Simply brilliant!",
-    name: "Sarah L."
+    name: "Kainat"
   },
   {
-    image: "/images/user2.jpg",
     quote: "Reserving seats was a breeze, and the event experience was amazing!",
-    name: "Michael T."
+    name: "Fiaz"
   },
   {
-    image: "/images/user3.jpg",
     quote: "Highly recommend! The team is super supportive, and the features are top-notch.",
-    name: "Emily R."
+    name: "Jordan"
   }
 ];
 
@@ -73,7 +69,7 @@ export default function HomePage() {
         <div className="relative">
           <div className="absolute inset-0 bg-gradient-to-b from-black/50 to-black/30 z-0" />
           <Image
-            src="/images/landing.png"
+            src="/images/bg1.jpg"
             width={1440}
             height={741}
             alt="Event booking platform hero image"
@@ -85,7 +81,7 @@ export default function HomePage() {
               Event Booking <span className="text-primary">Made Simple</span>
             </h1>
             <p className="text-gray-200 text-lg sm:text-3xl font-medium text-center animate-fade-in" style={{ animationDelay: "0.2s" }}>
-              Start accepting seat reservations in just 2 minutes
+              Your Shortcut to the Best Events.
             </p>
             <Link
               href="/events/new"
@@ -97,28 +93,10 @@ export default function HomePage() {
             >
               Create Event
             </Link>
-
-            <div className="flex-col gap-3 pt-24 animate-fade-in" style={{ animationDelay: "0.6s" }}>
-              <p className="font-bold text-white text-lg sm:text-xl text-center mb-6">
-                Trusted by
-              </p>
-              <div className="flex justify-evenly gap-6">
-                {[1, 2, 3].map((i) => (
-                  <Image
-                    key={i}
-                    src="/images/org1.png"
-                    width={1200}
-                    height={1200}
-                    alt={`Organization ${i} logo`}
-                    className="w-[64px] h-[64px] sm:w-[128px] sm:h-[128px] hover:scale-105 transition-all duration-300"
-                  />
-                ))}
-              </div>
-            </div>
           </div>
         </div>
 
-        <section className="bg-gray-100 py-24 px-6 sm:px-12">
+        <section className="py-24 px-6 sm:px-12" style={{ backgroundColor: '#FEEAC9' }}>
           <div className="container mx-auto">
             <h2 className="text-3xl sm:text-4xl font-bold text-center mb-12">
               Why Choose <span className="text-primary">Us?</span>
@@ -142,7 +120,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section className="bg-white py-24 px-6 sm:px-12">
+        <section className="py-24 px-6 sm:px-12" style={{ backgroundColor: '#FEEAC9' }}>
           <div className="container mx-auto">
             <h2 className="text-3xl sm:text-4xl font-bold text-center mb-12">
               What Our <span className="text-primary">Users Say</span>
@@ -154,13 +132,9 @@ export default function HomePage() {
                   className="flex flex-col items-center p-8 bg-gray-50 rounded-xl hover:bg-gray-100 transition-all duration-300"
                 >
                   <div className="relative mb-6">
-                    <Image
-                      src={testimonial.image}
-                      alt={`${testimonial.name}'s testimonial`}
-                      width={80}
-                      height={80}
-                      className="rounded-full border-4 border-primary w-[80px] h-[80px]"
-                    />
+                    <div className="w-20 h-20 rounded-full border-4 border-primary bg-primary/10 flex items-center justify-center">
+                      <User className="w-10 h-10 text-primary" />
+                    </div>
                     <div className="absolute -bottom-2 -right-2 bg-primary rounded-full p-2">
                       <QuoteIcon className="w-4 h-4 text-white" />
                     </div>
