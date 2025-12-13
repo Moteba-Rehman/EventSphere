@@ -48,6 +48,10 @@ export const authConfig: NextAuthOptions = {
                     return null;
                 }
 
+                const startTime = Date.now();
+                let user: any = null;
+                let passwordMatches = false;
+
                 try {
                     // Sanitize inputs
                     const email = sanitizeInput(credentials.email);
@@ -75,28 +79,53 @@ export const authConfig: NextAuthOptions = {
                     await dbConnect();
 
                     // Find user (use sanitized email)
-                    const user = await UserModel.findOne({
+                    user = await UserModel.findOne({
                         $or: [{ email }, { username: email }],
                     });
 
-                    if (!user) {
-                        // Don't reveal if user exists - return null
-                        return null;
+                    // Always perform password verification to normalize timing
+                    // This prevents timing attacks that could reveal if user exists
+                    if (user) {
+                        // User exists - verify password
+                        passwordMatches = await argon2.verify(user.password, credentials.password);
+                        
+                        // Check if account is locked
+                        const locked = await isAccountLocked(user._id.toString());
+                        if (locked) {
+                            // Account is locked - still perform timing normalization
+                            passwordMatches = false;
+                        }
+                    } else {
+                        // User doesn't exist - perform dummy hash operation to normalize timing
+                        // Hash the provided password to consume similar time as verification
+                        // This prevents timing differences that could reveal user existence
+                        try {
+                            await argon2.hash(credentials.password, {
+                                type: argon2.argon2id,
+                                memoryCost: 65536,
+                                timeCost: 3,
+                                parallelism: 4,
+                            });
+                        } catch {
+                            // Ignore errors - we just need to consume time
+                        }
+                        passwordMatches = false;
                     }
 
-                    // Check if account is locked
-                    const locked = await isAccountLocked(user._id.toString());
-                    if (locked) {
-                        // Account is locked - return null (don't reveal lockout status to prevent enumeration)
-                        return null;
+                    // Normalize response time to prevent timing attacks
+                    // Ensure minimum response time regardless of user existence
+                    const elapsed = Date.now() - startTime;
+                    const minResponseTime = 200; // Minimum response time in ms
+                    if (elapsed < minResponseTime) {
+                        await new Promise(resolve => setTimeout(resolve, minResponseTime - elapsed));
                     }
-
-                    // Verify password
-                    const passwordMatches = await argon2.verify(user.password, credentials.password);
 
                     if (!passwordMatches) {
-                        // Record failed attempt (use sanitized email)
-                        await recordFailedLoginAttempt(email);
+                        // Record failed attempt only if user exists (to prevent enumeration via DB writes)
+                        if (user) {
+                            await recordFailedLoginAttempt(email);
+                        }
+                        // Always return null with same timing - don't reveal if user exists
                         return null;
                     }
 
@@ -115,6 +144,14 @@ export const authConfig: NextAuthOptions = {
                 } catch (error) {
                     // Log error but don't reveal details
                     console.error("Authentication error:", error);
+                    
+                    // Normalize timing even on errors
+                    const elapsed = Date.now() - startTime;
+                    const minResponseTime = 200;
+                    if (elapsed < minResponseTime) {
+                        await new Promise(resolve => setTimeout(resolve, minResponseTime - elapsed));
+                    }
+                    
                     return null;
                 }
             },
