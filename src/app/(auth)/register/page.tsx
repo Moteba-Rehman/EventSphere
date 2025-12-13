@@ -6,7 +6,6 @@ import axios from "axios";
 import { useSession } from "next-auth/react";
 import { useEffect } from 'react';
 import { useRouter } from 'next/navigation';
-import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { Loader2, User, Mail, Lock, Eye, EyeOff } from "lucide-react";
@@ -104,46 +103,38 @@ export default function RegisterPage() {
         <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            className="min-h-screen w-full flex flex-col md:flex-row bg-[#131619]"
+            className="relative min-h-screen w-full flex items-center justify-center py-12 px-6 overflow-hidden"
         >
-            <div className="flex-1 flex items-center justify-center p-8">
+            <div
+                className="absolute inset-0 bg-center bg-cover blur-sm scale-105"
+                style={{ backgroundImage: "url('/images/create_account_background.jpg')" }}
+            />
+            <div className="absolute inset-0 bg-[#FFE1AF]/70" />
+
+            <div className="relative z-10 w-full max-w-xl">
                 <motion.div
                     initial={{ y: 20, opacity: 0 }}
                     animate={{ y: 0, opacity: 1 }}
                     transition={{ delay: 0.2 }}
-                    className="w-full max-w-md"
+                    className="w-full bg-white/80 backdrop-blur-md border border-[#E2B59A]/60 shadow-lg rounded-2xl p-10"
                 >
-                    <Link
-                        href="/"
-                        className="flex items-center gap-3 mb-12"
-                    >
-                        <Image
-                            src="/images/logo.png"
-                            alt="Logo"
-                            width={40}
-                            height={40}
-                            className="rounded-xl"
-                        />
-                        <span className="text-white font-semibold text-2xl">EventSphere</span>
-                    </Link>
-
                     <div className="mb-8">
-                        <h1 className="text-4xl font-bold text-white mb-2">Create an account</h1>
-                        <p className="text-[#9B9C9E]">Join us and start booking events!</p>
+                        <h1 className="text-4xl font-bold text-[#B77466] mb-2">Create an account</h1>
+                        <p className="text-[#957C62]">Wanna make plans? Get booking!</p>
                     </div>
 
                     <form onSubmit={onSubmit} className="space-y-6">
                         <div className="space-y-4">
                             <div className="relative">
-                                <User className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-500" size={20} />
+                                <User className="absolute left-3 top-1/2 transform -translate-y-1/2 text-[#B77466]" size={20} />
                                 <Input
                                     type="text"
                                     name="username"
                                     placeholder="Username"
                                     value={formData.username}
                                     onChange={handleChange}
-                                    className={`pl-10 bg-white/10 border-white/20 text-white ${errors.username ? 'border-red-500' : ''
-                                        }`}
+                                    className={`pl-10 bg-white/70 border-[#E2B59A]/60 text-[#4c3b31] placeholder:text-[#B77466]/60 ${errors.username ? 'border-red-500' : ''
+                                        } focus-visible:ring-2 focus-visible:ring-[#B77466]/30 focus-visible:border-[#B77466]`}
                                     required
                                 />
                                 {errors.username && (
@@ -158,15 +149,15 @@ export default function RegisterPage() {
                             </div>
 
                             <div className="relative">
-                                <Mail className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-500" size={20} />
+                                <Mail className="absolute left-3 top-1/2 transform -translate-y-1/2 text-[#B77466]" size={20} />
                                 <Input
                                     type="email"
                                     name="email"
                                     placeholder="Email address"
                                     value={formData.email}
                                     onChange={handleChange}
-                                    className={`pl-10 bg-white/10 border-white/20 text-white ${errors.email ? 'border-red-500' : ''
-                                        }`}
+                                    className={`pl-10 bg-white/70 border-[#E2B59A]/60 text-[#4c3b31] placeholder:text-[#B77466]/60 ${errors.email ? 'border-red-500' : ''
+                                        } focus-visible:ring-2 focus-visible:ring-[#B77466]/30 focus-visible:border-[#B77466]`}
                                     required
                                 />
                                 {errors.email && (
@@ -181,21 +172,21 @@ export default function RegisterPage() {
                             </div>
 
                             <div className="relative">
-                                <Lock className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-500" size={20} />
+                                <Lock className="absolute left-3 top-1/2 transform -translate-y-1/2 text-[#B77466]" size={20} />
                                 <Input
                                     type={showPassword ? "text" : "password"}
                                     name="password"
                                     placeholder="Password"
                                     value={formData.password}
                                     onChange={handleChange}
-                                    className={`pl-10 pr-10 bg-white/10 border-white/20 text-white ${errors.password ? 'border-red-500' : ''
-                                        }`}
+                                    className={`pl-10 pr-10 bg-white/70 border-[#E2B59A]/60 text-[#4c3b31] placeholder:text-[#B77466]/60 ${errors.password ? 'border-red-500' : ''
+                                        } focus-visible:ring-2 focus-visible:ring-[#B77466]/30 focus-visible:border-[#B77466]`}
                                     required
                                 />
                                 <button
                                     type="button"
                                     onClick={() => setShowPassword(!showPassword)}
-                                    className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-500 hover:text-gray-400"
+                                    className="absolute right-3 top-1/2 transform -translate-y-1/2 text-[#B77466] hover:text-[#a1665b]"
                                 >
                                     {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
                                 </button>
@@ -211,21 +202,21 @@ export default function RegisterPage() {
                             </div>
 
                             <div className="relative">
-                                <Lock className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-500" size={20} />
+                                <Lock className="absolute left-3 top-1/2 transform -translate-y-1/2 text-[#B77466]" size={20} />
                                 <Input
                                     type={showConfirmPassword ? "text" : "password"}
                                     name="confirmPassword"
                                     placeholder="Confirm password"
                                     value={formData.confirmPassword}
                                     onChange={handleChange}
-                                    className={`pl-10 pr-10 bg-white/10 border-white/20 text-white ${errors.confirmPassword ? 'border-red-500' : ''
-                                        }`}
+                                    className={`pl-10 pr-10 bg-white/70 border-[#E2B59A]/60 text-[#4c3b31] placeholder:text-[#B77466]/60 ${errors.confirmPassword ? 'border-red-500' : ''
+                                        } focus-visible:ring-2 focus-visible:ring-[#B77466]/30 focus-visible:border-[#B77466]`}
                                     required
                                 />
                                 <button
                                     type="button"
                                     onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                                    className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-500 hover:text-gray-400"
+                                    className="absolute right-3 top-1/2 transform -translate-y-1/2 text-[#B77466] hover:text-[#a1665b]"
                                 >
                                     {showConfirmPassword ? <EyeOff size={20} /> : <Eye size={20} />}
                                 </button>
@@ -244,7 +235,7 @@ export default function RegisterPage() {
                         <Button
                             type="submit"
                             disabled={isLoading}
-                            className="w-full bg-emerald-500 hover:bg-emerald-600 text-white py-2 rounded-lg transition-all duration-200"
+                            className="w-full bg-[#B77466] hover:bg-[#a1665b] text-[#FFE1AF] py-3 rounded-lg transition-all duration-200 border border-[#B77466]/60 shadow-md shadow-[#B77466]/20"
                         >
                             {isLoading ? (
                                 <span className="flex items-center justify-center">
@@ -256,11 +247,11 @@ export default function RegisterPage() {
                             )}
                         </Button>
 
-                        <p className="text-center text-[#9B9C9E]">
+                        <p className="text-center text-[#957C62]">
                             Already have an account?{" "}
                             <Link
                                 href="/login"
-                                className="text-emerald-500 hover:text-emerald-400 transition-colors duration-200"
+                                className="text-[#B77466] hover:text-[#a1665b] transition-colors duration-200 font-semibold"
                             >
                                 Sign in
                             </Link>
@@ -268,22 +259,6 @@ export default function RegisterPage() {
                     </form>
                 </motion.div>
             </div>
-
-            <motion.div
-                initial={{ x: 100, opacity: 0 }}
-                animate={{ x: 0, opacity: 1 }}
-                transition={{ delay: 0.3 }}
-                className="hidden lg:block w-1/2"
-            >
-                <Image
-                    src="/images/illustration.webp"
-                    alt="Illustration"
-                    width={970}
-                    height={970}
-                    className="h-full w-full object-cover rounded-l-3xl"
-                    priority
-                />
-            </motion.div>
         </motion.div>
     );
 }

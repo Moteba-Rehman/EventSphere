@@ -2,73 +2,61 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Cochocib Script Latin Pro Font */
-@font-face {
-  font-family: 'Cochocib Script Latin Pro';
-  src: url('/fonts/CochocibScriptLatinPro.woff2') format('woff2'),
-       url('/fonts/CochocibScriptLatinPro.woff') format('woff'),
-       url('/fonts/CochocibScriptLatinPro.ttf') format('truetype'),
-       url('/fonts/CochocibScriptLatinPro.otf') format('opentype');
-  font-weight: normal;
-  font-style: normal;
-  font-display: swap;
-}
-
 @layer base {
   :root {
-    /* Minimalistic warm color palette */
-    --background: 38 100% 95%;
-    --foreground: 10 25% 20%;
-    --card: 38 100% 98%;
-    --card-foreground: 10 25% 20%;
-    --popover: 38 100% 98%;
-    --popover-foreground: 10 25% 20%;
-    --primary: 10 38% 56%;
-    --primary-foreground: 38 100% 98%;
-    --secondary: 20 58% 75%;
-    --secondary-foreground: 10 25% 20%;
-    --muted: 38 100% 90%;
-    --muted-foreground: 10 25% 40%;
-    --accent: 20 58% 75%;
-    --accent-foreground: 10 25% 20%;
+    /* Minimal warm neutral palette: #957C62, #E2B59A, #FFE1AF, #B77466 */
+    --background: 36 100% 96%;           /* soft light base (#FFE1AF) */
+    --foreground: 27 21% 48%;            /* main text (#957C62) */
+    --card: 36 100% 98%;                 /* slightly lighter than background */
+    --card-foreground: 27 21% 42%;
+    --popover: 36 100% 98%;
+    --popover-foreground: 27 21% 42%;
+    --primary: 10 36% 56%;               /* primary / button color (#B77466) */
+    --primary-foreground: 36 100% 97%;   /* text on primary */
+    --secondary: 25 58% 74%;             /* soft secondary (#E2B59A) */
+    --secondary-foreground: 27 21% 40%;
+    --muted: 25 40% 88%;                 /* subtle surfaces */
+    --muted-foreground: 27 21% 45%;
+    --accent: 10 36% 56%;
+    --accent-foreground: 36 100% 97%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
-    --border: 20 40% 85%;
-    --input: 20 40% 85%;
-    --ring: 10 38% 56%;
-    --chart-1: 10 38% 56%;
-    --chart-2: 20 58% 75%;
-    --chart-3: 38 100% 84%;
-    --chart-4: 10 38% 56%;
-    --chart-5: 20 58% 75%;
+    --border: 25 28% 85%;
+    --input: 25 28% 85%;
+    --ring: 10 36% 56%;
+    --chart-1: 10 36% 56%;
+    --chart-2: 27 21% 48%;
+    --chart-3: 25 58% 74%;
+    --chart-4: 36 100% 85%;
+    --chart-5: 27 21% 60%;
     --radius: 0.75rem;
   }
 
   .dark {
-    --background: 10 25% 12%;
-    --foreground: 38 100% 95%;
-    --card: 10 25% 15%;
-    --card-foreground: 38 100% 95%;
-    --popover: 10 25% 15%;
-    --popover-foreground: 38 100% 95%;
-    --primary: 10 38% 56%;
-    --primary-foreground: 38 100% 98%;
-    --secondary: 20 40% 25%;
-    --secondary-foreground: 38 100% 95%;
-    --muted: 10 25% 18%;
-    --muted-foreground: 20 40% 65%;
-    --accent: 20 58% 75%;
-    --accent-foreground: 10 25% 20%;
+    --background: 27 21% 16%;
+    --foreground: 36 100% 94%;
+    --card: 27 21% 18%;
+    --card-foreground: 36 100% 94%;
+    --popover: 27 21% 18%;
+    --popover-foreground: 36 100% 94%;
+    --primary: 10 36% 62%;
+    --primary-foreground: 36 100% 96%;
+    --secondary: 27 21% 26%;
+    --secondary-foreground: 36 100% 90%;
+    --muted: 27 21% 22%;
+    --muted-foreground: 36 60% 80%;
+    --accent: 10 36% 62%;
+    --accent-foreground: 36 100% 96%;
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 0 0% 98%;
-    --border: 10 25% 20%;
-    --input: 10 25% 20%;
-    --ring: 10 38% 56%;
-    --chart-1: 10 38% 56%;
-    --chart-2: 20 58% 75%;
-    --chart-3: 38 100% 84%;
-    --chart-4: 10 38% 56%;
-    --chart-5: 20 58% 75%;
+    --border: 27 21% 28%;
+    --input: 27 21% 28%;
+    --ring: 10 36% 62%;
+    --chart-1: 10 36% 62%;
+    --chart-2: 36 100% 85%;
+    --chart-3: 25 58% 74%;
+    --chart-4: 27 21% 60%;
+    --chart-5: 27 21% 50%;
   }
 }
 
@@ -222,4 +210,16 @@ html {
 
 ::-webkit-scrollbar-thumb:hover {
   @apply bg-primary/50;
+}
+/* src/app/globals.css */
+
+.create-account-bg {
+  /* Reference the image from the public folder */
+  background-image: url('/images/background.jpg'); 
+  
+  /* Styling to make the background look good */
+  background-size: cover;       /* Ensures the image covers the whole area */
+  background-position: center;  /* Centers the image */
+  background-repeat: no-repeat; /* Prevents the image from tiling */
+  min-height: 100vh;            /* Ensures it covers the full viewport height */
 }
