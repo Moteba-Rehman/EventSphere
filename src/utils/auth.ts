@@ -8,6 +8,12 @@ export const authConfig: NextAuthOptions = {
     pages: {
         signIn: "/login",
     },
+    // Ensure NEXTAUTH_URL uses HTTPS in production
+    ...(process.env.NODE_ENV === 'production' && process.env.NEXTAUTH_URL && {
+        url: process.env.NEXTAUTH_URL.startsWith('http://')
+            ? process.env.NEXTAUTH_URL.replace('http://', 'https://')
+            : process.env.NEXTAUTH_URL,
+    }),
     session: {
         /**
          * Use JWT-based sessions so that tokens always have explicit expiry and can

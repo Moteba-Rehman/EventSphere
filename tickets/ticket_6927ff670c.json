@@ -1,0 +1,12 @@
+{
+    "payload": {
+        "ticket_id": "43592e31-ae09-4682-8962-9a42abad030e",
+        "user_name": "Liba",
+        "event_name": "Food Expo 2024",
+        "issued_at": "2025-11-27T07:50:12.815Z",
+        "expires_at": "2026-08-27T21:04:19.825Z",
+        "booking_id": "6927ff670c4a67b2c3a6f5b6",
+        "seats": 1
+    },
+    "signature": "f8c6ce812a1f49a9eafb47893847bbc1d5dac6c7ea7167252479b07ad9db53647d64a57bf89666f26d21c96f72128608111dcb3415703f32b8d91bc8ea3e5332"
+}

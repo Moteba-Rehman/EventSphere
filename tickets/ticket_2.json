@@ -1,0 +1,10 @@
+{
+    "payload": {
+        "ticket_id": "02479c2f-4f2b-4785-8c2a-1bf3df844cbc",
+        "user_name": "Zara Ahmed",
+        "event_name": "Tech Expo 2025",
+        "issued_at": "2025-11-20T11:25:21.351357",
+        "expires_at": "2025-11-30T11:25:21.351370"
+    },
+    "signature": "e83816e2840b22f08d2673060bdf8b20fab66178fd4b17c1c7953f3e9d4370609ed1e2c8825a6a3a3370b09203d54200be73630f118ae63b2b030a55dd301df2"
+}

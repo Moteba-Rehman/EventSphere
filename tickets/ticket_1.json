@@ -1,0 +1,10 @@
+{
+    "payload": {
+        "ticket_id": "5764b4af-3acd-43c4-b236-b35b197099cd",
+        "user_name": "Ali Khan",
+        "event_name": "Tech Expo 2025",
+        "issued_at": "2025-11-20T11:25:21.220205",
+        "expires_at": "2025-11-30T11:25:21.220237"
+    },
+    "signature": "c16c667ae7a5363a13169ba3d312ec09e69fe922ca7f68efb83bb1529f973c52343bb5ea1e2be59b9ba792c034720b193ea24673f3a6dbd5081371b9dfeec1bf"
+}

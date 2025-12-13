@@ -1,0 +1,12 @@
+{
+    "payload": {
+        "ticket_id": "8c7dc291-90b6-4d65-b48b-06b4130d8a91",
+        "user_name": "Liba",
+        "event_name": "Workshop 2024",
+        "issued_at": "2025-11-27T07:50:11.583Z",
+        "expires_at": "2026-09-27T17:26:07.791Z",
+        "booking_id": "6926873f33b1b99c4ce5e542",
+        "seats": 1
+    },
+    "signature": "80c617e53f6a387114c3332d7dc147c3ed125c7297e2880cb3fabd9950ba24d9ef081ca1e7336408e58d8d00cc87aff962b0b4c53b0c9f67829e2faa38a21ade"
+}

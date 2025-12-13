@@ -1,0 +1,10 @@
+{
+    "payload": {
+        "ticket_id": "fae1237c-5663-4096-8c7d-f1106c45e394",
+        "user_name": "Hamza Shah",
+        "event_name": "Tech Expo 2025",
+        "issued_at": "2025-11-20T11:25:21.652961",
+        "expires_at": "2025-11-30T11:25:21.652969"
+    },
+    "signature": "f5473aabc71e61d99c5c6e0ec45cdfc4887430c694e5b77fcb8fa0bac33464a5fa48d7f43193757ed826e586044368ecaa4a1118599cf3db8d3458f4abacc0e4"
+}

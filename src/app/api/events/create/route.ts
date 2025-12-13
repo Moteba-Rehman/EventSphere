@@ -3,7 +3,7 @@ import path from "path";
 import { writeFile } from "fs/promises";
 import { dbConnect } from "@/utils/database";
 import { EventModel } from "@/utils/models";
-import axios from "axios";
+import axios from "@/lib/axios-config";
 import { getServerSession } from "next-auth";
 import { authConfig } from "@/utils/auth";
 

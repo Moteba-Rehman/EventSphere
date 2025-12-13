@@ -25,6 +25,8 @@ import {
 import { cn } from '@/lib/utils';
 import { toast } from 'react-hot-toast';
 import { useRouter } from 'next/navigation';
+import Link from 'next/link';
+import { Ticket, ExternalLink } from 'lucide-react';
 
 interface Props {
     eventId?: string;
@@ -43,11 +45,22 @@ interface Event {
     };
 }
 
+interface Booking {
+    bookingId: string;
+    ticketId?: string;
+    qrCodePath?: string;
+    numberOfSeats: number;
+    bookingDate: string;
+    status: string;
+}
+
 const BottomBar: React.FC<Props> = ({ eventId }) => {
     const { data: session, status } = useSession();
     const [event, setEvent] = useState<Event | null>(null);
     const [ticketsToBuy, setTicketsToBuy] = useState(0);
     const [isReserving, setIsReserving] = useState(false);
+    const [userBookings, setUserBookings] = useState<Booking[]>([]);
+    const [hasReservation, setHasReservation] = useState(false);
     const router = useRouter();
 
     useEffect(() => {
@@ -64,6 +77,26 @@ const BottomBar: React.FC<Props> = ({ eventId }) => {
             fetchEvent();
         }
     }, [eventId]);
+
+    useEffect(() => {
+        const checkReservation = async () => {
+            if (!eventId || !session?.user?.id) {
+                setHasReservation(false);
+                setUserBookings([]);
+                return;
+            }
+
+            try {
+                const response = await axios.get(`/api/events/${eventId}/reservation`);
+                setHasReservation(response.data.hasReservation);
+                setUserBookings(response.data.bookings || []);
+            } catch (err) {
+                console.error("Error checking reservation:", err);
+            }
+        };
+
+        checkReservation();
+    }, [eventId, session?.user?.id]);
 
     const handleReservation = async () => {
         if (!session?.user?.id || !eventId) {
@@ -83,7 +116,16 @@ const BottomBar: React.FC<Props> = ({ eventId }) => {
 
             toast.success(response.data?.message || "Seat reserved successfully!");
             setTicketsToBuy(0);
-            router.push('/success');
+            // Refresh reservation status
+            const reservationResponse = await axios.get(`/api/events/${eventId}/reservation`);
+            setHasReservation(reservationResponse.data.hasReservation);
+            setUserBookings(reservationResponse.data.bookings || []);
+            // Redirect to ticket page if ticket was generated
+            if (response.data.ticketId) {
+                router.push(`/tickets/${response.data.ticketId}`);
+            } else {
+                router.push('/reserved-events');
+            }
         } catch (error: unknown) {
             const message = axios.isAxiosError(error)
                 ? error.response?.data?.error
@@ -97,6 +139,50 @@ const BottomBar: React.FC<Props> = ({ eventId }) => {
 
     const maxTickets = event ? event.availableSeats - event.bookedSeats : 0;
     const finalMaxLimit = maxTickets;
+
+    // If user has reservations, show ticket links
+    if (hasReservation && userBookings.length > 0) {
+        const totalSeats = userBookings.reduce((sum, b) => sum + b.numberOfSeats, 0);
+        const ticketsWithIds = userBookings.filter(b => b.ticketId);
+
+        return (
+            <div className='flex fixed z-50 bottom-0 px-12 justify-between items-center w-screen h-[80px] bg-white shadow-inner shadow-neutral-400'>
+                <div className="flex flex-col">
+                    <p className="font-bold text-xl">You have reserved {totalSeats} seat{totalSeats !== 1 ? 's' : ''}</p>
+                    <p className="text-sm text-gray-600">
+                        {ticketsWithIds.length > 0 
+                            ? `${ticketsWithIds.length} ticket${ticketsWithIds.length !== 1 ? 's' : ''} available`
+                            : "Tickets generating..."}
+                    </p>
+                </div>
+                <div className="flex gap-3">
+                    {ticketsWithIds.length > 0 ? (
+                        <>
+                            {ticketsWithIds.length === 1 ? (
+                                <Link href={`/tickets/${ticketsWithIds[0].ticketId}`}>
+                                    <Button className='scale-110 gap-2'>
+                                        <Ticket className="w-4 h-4" />
+                                        View Ticket
+                                    </Button>
+                                </Link>
+                            ) : (
+                                <Link href="/reserved-events">
+                                    <Button className='scale-110 gap-2'>
+                                        <Ticket className="w-4 h-4" />
+                                        View All Tickets
+                                    </Button>
+                                </Link>
+                            )}
+                        </>
+                    ) : (
+                        <Button className='scale-110' disabled>
+                            Generating Ticket...
+                        </Button>
+                    )}
+                </div>
+            </div>
+        );
+    }
 
     return (
         <div className='flex fixed z-50 bottom-0 px-12 justify-between items-center w-screen h-[80px] bg-white shadow-inner shadow-neutral-400'>

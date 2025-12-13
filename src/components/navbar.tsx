@@ -207,8 +207,8 @@ const UserMenu = ({ session, userBalance, handleSignOut, background, isScrolled 
             <NavLink href={`/profile/${session.user.id}`}>
                 <DropdownMenuItem className='hover:cursor-pointer'>Profile</DropdownMenuItem>
             </NavLink>
-            <NavLink href="/events">
-                <DropdownMenuItem className='hover:cursor-pointer'>My Events</DropdownMenuItem>
+            <NavLink href="/reserved-events">
+                <DropdownMenuItem className='hover:cursor-pointer'>My Reservations</DropdownMenuItem>
             </NavLink>
             <DropdownMenuItem
                 className='text-red-600 hover:text-red-700 hover:cursor-pointer'
@@ -278,6 +278,13 @@ const MobileMenuContent = ({ session, status, handleSignOut, toggleMenu }: {
                     onClick={toggleMenu}
                 >
                     Your profile
+                </NavLink>
+                <NavLink
+                    href="/reserved-events"
+                    className="text-black hover:text-primary transition-all"
+                    onClick={toggleMenu}
+                >
+                    My Reservations
                 </NavLink>
                 <Button
                     variant="destructive"
